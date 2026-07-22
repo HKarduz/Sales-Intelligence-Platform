@@ -94,22 +94,12 @@ flowchart LR
 | File | Purpose |
 |---|---|
 | `Sales_Intelligence_Agent_Playbook.pdf` | Role-based usage playbook. Lives at the repo root and is also uploaded to the agent so users can ask "show me the role playbook" and get a role-tailored summary. |
-| `agent/knowledge/battle_cards/amtech.md` | Competitive battle card — Amtech (packaging mfg) |
-| `agent/knowledge/battle_cards/netsuite.md` | Competitive battle card — NetSuite (distribution) |
-| `agent/knowledge/battle_cards/sap.md` | Competitive battle card — SAP (Food & Bev / enterprise) |
-| `agent/knowledge/battle_cards/epicor.md` | Competitive battle card — Epicor (distribution) |
-| `agent/knowledge/battle_cards/_watch_list.md` | Long-tail competitors (Aptean, NorthScope, Insequence, Fishbowl, Acumatica, QC Calc, Siemens) |
 
 ### Governance and documentation
 
 | Artifact | Purpose |
 |---|---|
 | `agent/instructions.md` | Master operating instructions — role classification, scope inference, hierarchy traversal, governance rules, link formatting, owner-classification taxonomy, audience routing, per-rep naming policy, library-agnostic chart rules, role playbook lookup. |
-| `agent/USER_GUIDE.md` | End-user quick-start guide for reps, managers, and leadership. |
-| `agent/governance/scoring_rubric_review.md` | Original rubric one-pager sent to stakeholders. |
-| `agent/governance/stakeholder_meeting_prep.md` | Reference for the current rubric values, governance items, and per-LoB rollout positions. |
-| `agent/governance/per_lob_agents_v2_design.md` | Design doc for per-LoB rollout (Packaging, Manufacturing, Distribution, Quality). |
-| `agent/governance/known_inconsistencies.md` | Living document tracking same-prompt-different-output cases (true LLM non-determinism, not bugs). |
 
 ### Dashboard + ADA
 
@@ -182,17 +172,6 @@ OAuth**, so every viewer sees only their own book of business.
   delivery mode; channel is opt-in. Internal channels and
   DMs only — the agent refuses any external recipient.
 
-## Stakeholders
-
-| Person | Role | State |
-|---|---|---|
-| Jordan Vasquez | Senior Business Systems Engineer | Repo owner. Reviewed early iterations, feedback incorporated. |
-| Jeffery Breisch | Director of Revenue Operations | Primary stakeholder. Rubric and governance review. |
-| Marcus Halden | Sr. Manager, Revenue Operations | Validated the two-score rubric (Selling Health + Data Quality) and the Glyphic transcript-derived insight pattern. |
-| Cody Tran | Systems Administrator, IT | Reviewed early iterations, feedback incorporated. Mentor on the dashboard project. |
-| Dennis Okafor | Sales Leadership | Drove the renewal pipeline view (T-X buckets, manager rollup, past-due triage) and the leadership-shape of the Monday brief. |
-| Priya Ramanathan | Sales Manager | Drove the per-rep Monday Team Coaching Brief, the AONE positioning scoring skill, the at-risk-open-accounts skill, and the move of the Friday Hygiene Check from 4 PM to noon. |
-
 ## Project structure
 
 ```
@@ -203,38 +182,23 @@ sales-intelligence-agent/
 │
 ├── agent/
 │   ├── instructions.md                             # Master operating instructions
-│   ├── USER_GUIDE.md                               # End-user quick-start
 │   │
-│   ├── skills/                                     # Modular ChatGPT Agent skills
-│   │   ├── per-deal-health-scoring/SKILL.md
-│   │   ├── weekly-pipeline-review/SKILL.md
-│   │   ├── crm-hygiene-check/SKILL.md
-│   │   ├── win-loss-pattern/SKILL.md
-│   │   ├── closed-deal-reality-check/SKILL.md
-│   │   ├── battle-card/SKILL.md
-│   │   ├── meeting-prep/SKILL.md
-│   │   ├── deal-desk-analysis/SKILL.md
-│   │   ├── renewal-t-x-automation/SKILL.md
-│   │   ├── at-risk-open-accounts/SKILL.md
-│   │   ├── advantive-one-positioning/SKILL.md
-│   │   ├── email-proposal-drafting/SKILL.md
-│   │   ├── enablement-content-lookup/SKILL.md
-│   │   ├── scheduled-report-delivery/SKILL.md
-│   │   └── how-to-use/SKILL.md
-│   │
-│   ├── knowledge/
-│   │   └── battle_cards/
-│   │       ├── amtech.md
-│   │       ├── netsuite.md
-│   │       ├── sap.md
-│   │       ├── epicor.md
-│   │       └── _watch_list.md
-│   │
-│   └── governance/
-│       ├── scoring_rubric_review.md
-│       ├── stakeholder_meeting_prep.md
-│       ├── per_lob_agents_v2_design.md
-│       └── known_inconsistencies.md
+│   └── skills/                                     # Modular ChatGPT Agent skills
+│       ├── per-deal-health-scoring/SKILL.md
+│       ├── weekly-pipeline-review/SKILL.md
+│       ├── crm-hygiene-check/SKILL.md
+│       ├── win-loss-pattern/SKILL.md
+│       ├── closed-deal-reality-check/SKILL.md
+│       ├── battle-card/SKILL.md
+│       ├── meeting-prep/SKILL.md
+│       ├── deal-desk-analysis/SKILL.md
+│       ├── renewal-t-x-automation/SKILL.md
+│       ├── at-risk-open-accounts/SKILL.md
+│       ├── advantive-one-positioning/SKILL.md
+│       ├── email-proposal-drafting/SKILL.md
+│       ├── enablement-content-lookup/SKILL.md
+│       ├── scheduled-report-delivery/SKILL.md
+│       └── how-to-use/SKILL.md
 │
 ├── dashboard/                                      # Web dashboard + ADA (Azure App Service)
 │   ├── package.json
