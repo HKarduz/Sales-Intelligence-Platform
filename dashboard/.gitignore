@@ -1,0 +1,22 @@
+# Environment variables (contains Salesforce credentials — NEVER commit)
+.env
+
+# Dependencies installed by npm
+node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor and IDE
+.vscode/
+.idea/
+*.swp
+
+# Logs
+*.log
+npm-debug.log*
+
+# Build output (none for MVP, but reserved for future)
+dist/
+build/

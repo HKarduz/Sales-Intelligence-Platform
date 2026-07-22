@@ -1,0 +1,34 @@
+# Git line-ending normalization
+#
+# What this file does:
+#   Tells Git to treat text files consistently regardless of which
+#   tool saved them. Without this, OneDrive on Windows + various
+#   editors flip line endings (CRLF on Windows, LF on Mac/Linux/web
+#   tools) and Git sees every line as "changed" when only the
+#   invisible end-of-line character actually changed.
+#
+# How it works:
+#   `* text=auto` — Git auto-detects text files and normalizes
+#   their line endings to LF when storing in the repo. On checkout,
+#   Windows users get CRLF locally (if their core.autocrlf=true).
+#   This is the standard cross-platform setup.
+#
+#   The `binary` lines tell Git "never touch these files" — important
+#   for images, PDFs, and Office docs which would corrupt if line
+#   endings got converted.
+
+* text=auto
+
+# Binary files — never convert line endings
+*.png    binary
+*.jpg    binary
+*.jpeg   binary
+*.gif    binary
+*.ico    binary
+*.pdf    binary
+*.docx   binary
+*.xlsx   binary
+*.pptx   binary
+*.zip    binary
+*.gz     binary
+*.tgz    binary

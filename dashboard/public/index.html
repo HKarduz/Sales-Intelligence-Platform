@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sales Intelligence Dashboard — Advantive</title>
+  <link rel="stylesheet" href="/styles.css">
+  <!-- Chart.js loaded from CDN. No build step required. -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- ============================================================ -->
+  <!-- Header                                                       -->
+  <!-- ============================================================ -->
+  <header class="app-header">
+    <div class="app-header-inner">
+      <div class="brand">
+        <span class="brand-title">Sales Intelligence Dashboard</span>
+        <span class="brand-subtitle">Advantive · Powered by the Sales Intelligence Agent</span>
+      </div>
+      <div class="header-actions">
+        <span id="last-refreshed" class="last-refreshed">Loading…</span>
+        <a href="https://chatgpt.com/agents/a/agt_fake000000000001"
+           target="_blank"
+           rel="noopener"
+           class="btn btn-secondary">
+          Ask the Agent →
+        </a>
+        <a href="/jarvis.html" class="btn btn-secondary">🎙 ADA</a>
+        <button id="refresh-btn" class="btn btn-primary" type="button">Refresh</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================ -->
+  <!-- Main content                                                 -->
+  <!-- ============================================================ -->
+  <main class="container">
+
+    <!-- Scope filter bar -->
+    <div class="scope-bar">
+      <label for="scopeFilter">View:</label>
+      <select id="scopeFilter"></select>
+      <label for="quarterFilter">Quarter:</label>
+      <select id="quarterFilter"></select>
+      <span id="scopeSummary" class="scope-summary"></span>
+    </div>
+
+    <!-- KPI tiles row -->
+    <section class="kpi-row" aria-label="Headline KPIs">
+      <div class="kpi-tile kpi-clickable" data-drill="kpi_open_pipeline_newbiz">
+        <div class="kpi-label">New Business Pipeline (USD)</div>
+        <div class="kpi-value" id="kpi-newbiz-usd">—</div>
+        <div class="kpi-caption" id="kpi-newbiz-deals">— deals</div>
+      </div>
+      <div class="kpi-tile kpi-clickable" data-drill="kpi_open_pipeline_renewal">
+        <div class="kpi-label">Renewal Pipeline — next 12 mo (USD)</div>
+        <div class="kpi-value" id="kpi-renewal-usd">—</div>
+        <div class="kpi-caption" id="kpi-renewal-deals">— deals</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-label">Substantive Win Rate (90d)</div>
+        <div class="kpi-value" id="kpi-win-rate">—</div>
+        <div class="kpi-caption" id="kpi-win-rate-allin">All-in: —</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-label">Open Guardrail Breaks</div>
+        <div class="kpi-value" id="kpi-guardrails">—</div>
+        <div class="kpi-caption" id="kpi-guardrails-caption">Material + GM-tier</div>
+      </div>
+    </section>
+    <div id="drill-kpi" class="drill-panel hidden"></div>
+
+    <!-- Section: Deal Risk (headline view — first card) -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">Deal Risk — Top Open Deals at Risk</h2>
+        <span class="card-subtitle">Open deals flagged by Salesforce signals: no exec power, single-threaded, stalled, slipped close, missing next step · click a deal to open it in Salesforce</span>
+      </div>
+      <div class="card-body">
+        <div class="risk-legend" style="display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12px;color:#5a6675;margin-bottom:10px;">
+          <span><strong>No exec power</strong> — no senior/decision-maker contact on a late-stage or soon-closing deal</span>
+          <span><strong>Single-threaded</strong> — only one (or zero) contacts on the deal</span>
+          <span><strong>No activity</strong> — nothing logged in ~30+ days</span>
+          <span><strong>Slipped close date</strong> — close date has already passed</span>
+          <span><strong>No next step</strong> — the Next Step field is blank</span>
+          <span><strong>Pushed Nx</strong> — close date has changed N times (from field history); flagged at 3+</span>
+        </div>
+        <p class="card-footnote" style="margin-top:0;margin-bottom:12px;">Flags are computed from Salesforce fields (contact roles, last activity, close date, next step) — not from call data.</p>
+        <div id="deal-risk-body"></div>
+      </div>
+    </section>
+
+    <!-- Section: Pipeline by Close Month -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title" id="title-pipeline-month">Pipeline by Close Month</h2>
+        <span class="card-subtitle">Open opportunities by close-date month · capacity view · click any bar to drill into that month's deals</span>
+      </div>
+      <div class="card-body">
+        <div class="chart-container" style="height: 280px;">
+          <canvas id="chart-pipeline-by-month" aria-label="Open pipeline by close month"></canvas>
+        </div>
+        <div id="drill-close-month" class="drill-panel hidden"></div>
+        <p class="card-footnote">
+          Bar height shows the number of opportunities closing in each month. Hover for USD pipeline exposure on that month. Click any bar to expand the underlying deal list.
+        </p>
+      </div>
+    </section>
+
+    <!-- Section: Sales Cycle Length -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title" id="title-sales-cycle">Sales Cycle Length (Last 90 Days)</h2>
+        <span class="card-subtitle">Days from Opportunity creation to close · Substantive losses only · New Business vs Renewal</span>
+      </div>
+      <div class="card-body">
+        <div class="two-col">
+          <div class="cycle-block">
+            <div class="cycle-block-title">New Business</div>
+            <div class="stat-row"><span>Average cycle</span><strong id="cycle-nb-avg">—</strong></div>
+            <div class="stat-row"><span>Median cycle</span><strong id="cycle-nb-median">—</strong></div>
+            <div class="stat-row"><span>Closed Won (avg)</span><strong id="cycle-nb-won">—</strong></div>
+            <div class="stat-row"><span>Substantive Lost (avg)</span><strong id="cycle-nb-lost">—</strong></div>
+            <div class="stat-row stat-highlight">
+              <span>At-risk open deals</span>
+              <strong id="cycle-nb-gap">—</strong>
+            </div>
+            <p class="stat-footnote" id="cycle-nb-footnote">
+              Open New Business deals that have been around longer than
+              the typical lost-deal cycle. Statistically the most likely
+              to slip — triage these first.
+            </p>
+          </div>
+          <div class="cycle-block">
+            <div class="cycle-block-title">Existing Business (Renewals)</div>
+            <div class="stat-row"><span>Average cycle</span><strong id="cycle-eb-avg">—</strong></div>
+            <div class="stat-row"><span>Median cycle</span><strong id="cycle-eb-median">—</strong></div>
+            <div class="stat-row"><span>Closed Won (avg)</span><strong id="cycle-eb-won">—</strong></div>
+            <div class="stat-row"><span>Substantive Lost (avg)</span><strong id="cycle-eb-lost">—</strong></div>
+            <p class="stat-footnote">
+              Renewals follow a procurement / Order Management cadence,
+              not a sales cycle. Use as reference only.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Win/Loss -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title" id="title-winloss">Win / Loss (Last 90 Days)</h2>
+        <span class="card-subtitle">Substantive vs administrative split</span>
+      </div>
+      <div class="card-body">
+        <div class="two-col">
+          <div class="winloss-chart" style="height: 260px;">
+            <canvas id="chart-win-loss"></canvas>
+          </div>
+          <div class="winloss-stats">
+            <div class="stat-row stat-clickable" data-drill="winloss_won"><span>Closed Won</span><strong id="wl-won">—</strong></div>
+            <div class="stat-row stat-clickable" data-drill="winloss_lost_all"><span>All Losses (substantive + admin)</span><strong id="wl-lost-all">—</strong></div>
+            <div class="stat-row stat-clickable" data-drill="kpi_lost_substantive"><span>Substantive Losses</span><strong id="wl-lost-subst">—</strong></div>
+            <div class="stat-row stat-clickable" data-drill="kpi_lost_administrative"><span>Administrative Losses</span><strong id="wl-lost-admin">—</strong></div>
+            <div class="stat-row stat-highlight">
+              <span>Substantive Win Rate</span>
+              <strong id="wl-rate-subst">—</strong>
+            </div>
+            <div class="stat-row">
+              <span>All-in Win Rate</span>
+              <strong id="wl-rate-allin">—</strong>
+            </div>
+            <p class="stat-footnote">
+              Substantive win rate excludes CRM cleanup losses
+              (Invalid/Duplicate, Inactive / Data Hygiene, Business Changes,
+              Multi-Site Parent, Contract Migration, Admin / Billing Errors). Click a row with a 🔍 cursor to see the underlying deals.
+            </p>
+          </div>
+        </div>
+        <div id="drill-winloss" class="drill-panel hidden"></div>
+      </div>
+    </section>
+
+    <!-- Section: Renewals by Time Bucket -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">Renewals by Time Bucket</h2>
+        <span class="card-subtitle">Open renewal opportunities by close-date window · counts and USD exposure · click any bucket to see the underlying deals</span>
+      </div>
+      <div class="card-body">
+        <div class="bucket-grid">
+          <div class="bucket-tile" data-drill="renewal_past_due">
+            <div class="bucket-label">Past Due</div>
+            <div class="bucket-value" id="rb-pastdue-count">—</div>
+            <div class="bucket-caption" id="rb-pastdue-usd">—</div>
+          </div>
+          <div class="bucket-tile" data-drill="renewal_t30">
+            <div class="bucket-label">T-30</div>
+            <div class="bucket-value" id="rb-t30-count">—</div>
+            <div class="bucket-caption" id="rb-t30-usd">—</div>
+          </div>
+          <div class="bucket-tile" data-drill="renewal_t45" title="At T-45 these renewals hand off to Customer Success">
+            <div class="bucket-label">T-45</div>
+            <div class="bucket-value" id="rb-t45-count">—</div>
+            <div class="bucket-caption" id="rb-t45-usd">—</div>
+          </div>
+          <div class="bucket-tile" data-drill="renewal_t60">
+            <div class="bucket-label">T-60</div>
+            <div class="bucket-value" id="rb-t60-count">—</div>
+            <div class="bucket-caption" id="rb-t60-usd">—</div>
+          </div>
+          <div class="bucket-tile" data-drill="renewal_t90">
+            <div class="bucket-label">T-90</div>
+            <div class="bucket-value" id="rb-t90-count">—</div>
+            <div class="bucket-caption" id="rb-t90-usd">—</div>
+          </div>
+          <div class="bucket-tile" data-drill="renewal_t120">
+            <div class="bucket-label">T-120</div>
+            <div class="bucket-value" id="rb-t120-count">—</div>
+            <div class="bucket-caption" id="rb-t120-usd">—</div>
+          </div>
+        </div>
+        <div class="chart-container" style="margin-top: 16px;">
+          <canvas id="renewal-bucket-chart" aria-label="Renewals by time bucket — counts"></canvas>
+        </div>
+        <div id="drill-renewals" class="drill-panel hidden"></div>
+        <p class="card-footnote">
+          Counts and USD exposure — not percentages. Capacity framing: how many accounts due in each window. USD totals include CurrencyIsoCode = USD only.
+        </p>
+      </div>
+    </section>
+
+    <!-- Section: Activity Calendar -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">Activity Calendar</h2>
+        <span class="card-subtitle">Click any day to see all Salesforce activity logged on that day.</span>
+      </div>
+      <div class="card-body">
+        <div class="calendar-controls">
+          <button id="calendar-prev-month" class="btn btn-secondary calendar-nav-btn" type="button">&larr;</button>
+          <span id="calendar-month-label" class="calendar-month-label">--</span>
+          <button id="calendar-next-month" class="btn btn-secondary calendar-nav-btn" type="button">&rarr;</button>
+        </div>
+        <div class="calendar-grid" id="calendar-grid">
+          <!-- 7-column grid: day-of-week header row + ~6 week rows. Populated by renderActivityCalendar. -->
+        </div>
+        <div id="drill-activity-day" class="drill-panel hidden">
+          <div class="drill-panel-header">
+            <span class="drill-panel-title" id="drill-activity-day-title">Activity</span>
+            <button class="drill-panel-close" data-drill-close="drill-activity-day">Close</button>
+          </div>
+          <div id="drill-activity-day-body">
+            <!-- Populated by renderActivityDay -->
+          </div>
+        </div>
+        <p class="card-footnote">
+          Stage changes and material field edits (Amount, CloseDate, ForecastCategoryName) come from Opportunity history; tasks and events come from Salesforce activity records.
+        </p>
+      </div>
+    </section>
+
+    <!-- Section: Deal Desk Guardrails -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">Deal Desk Guardrails</h2>
+        <span class="card-subtitle">Open opportunities with visible guardrail breaks · click any tile to see the underlying deals</span>
+      </div>
+      <div class="card-body">
+        <h3 class="guardrail-tier-header">Material — Deal Desk Required</h3>
+        <div class="guardrail-grid">
+          <div class="guardrail-tile" data-drill="om_rejected">
+            <div class="guardrail-label">OM Rejection</div>
+            <div class="guardrail-value" id="gr-om-count">—</div>
+            <div class="guardrail-caption" id="gr-om-usd">—</div>
+          </div>
+          <div class="guardrail-tile" data-drill="delayed_billing">
+            <div class="guardrail-label">Delayed Billing Flag</div>
+            <div class="guardrail-value" id="gr-delayed-count">—</div>
+            <div class="guardrail-caption" id="gr-delayed-usd">—</div>
+          </div>
+          <div class="guardrail-tile" data-drill="high_discount">
+            <div class="guardrail-label">Discount &gt; 20%</div>
+            <div class="guardrail-value" id="gr-discount-count">—</div>
+            <div class="guardrail-caption" id="gr-discount-usd">—</div>
+          </div>
+          <div class="guardrail-tile" data-drill="low_uplift_nb">
+            <div class="guardrail-label">Low Uplift — New Biz &lt; 4%</div>
+            <div class="guardrail-value" id="gr-uplift-nb-count">—</div>
+            <div class="guardrail-caption" id="gr-uplift-nb-usd">—</div>
+          </div>
+          <div class="guardrail-tile" data-drill="low_uplift_renewal">
+            <div class="guardrail-label">Low Uplift — Renewal &lt; 6%</div>
+            <div class="guardrail-value" id="gr-uplift-renewal-count">—</div>
+            <div class="guardrail-caption" id="gr-uplift-renewal-usd">—</div>
+          </div>
+        </div>
+        <h3 class="guardrail-tier-header" style="margin-top: 18px;">GM-tier — GM Approval Required</h3>
+        <div class="guardrail-grid">
+          <div class="guardrail-tile" data-drill="short_term">
+            <div class="guardrail-label">Short Term &lt; 12 months</div>
+            <div class="guardrail-value" id="gr-shortterm-count">—</div>
+            <div class="guardrail-caption" id="gr-shortterm-usd">—</div>
+          </div>
+          <div class="guardrail-tile" data-drill="auto_renew_removed">
+            <div class="guardrail-label">Auto-Renewal Removed (1-yr)</div>
+            <div class="guardrail-value" id="gr-autorenew-count">—</div>
+            <div class="guardrail-caption" id="gr-autorenew-usd">—</div>
+          </div>
+          <div class="guardrail-tile" data-drill="non_annual_billing">
+            <div class="guardrail-label">Non-Annual Billing</div>
+            <div class="guardrail-value" id="gr-nonannual-count">—</div>
+            <div class="guardrail-caption" id="gr-nonannual-usd">—</div>
+          </div>
+        </div>
+        <div id="drill-guardrails" class="drill-panel hidden"></div>
+        <p class="card-footnote">
+          Opportunity-field guardrails. Conditional Approvals will appear once the SFDC build is live. Click any tile to expand the underlying deal list with clickable Salesforce links.
+        </p>
+      </div>
+    </section>
+
+    <!-- Section: Forecast by Category -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title" id="title-forecast-category">Forecast by Category — This Quarter</h2>
+        <span class="card-subtitle">USD by ForecastCategoryName for the current fiscal quarter (Pipeline · Best Case · Commit · Closed · Omitted) · click any bar to drill into that category's deals</span>
+      </div>
+      <div class="card-body">
+        <div class="chart-container" style="height: 280px;">
+          <canvas id="chart-forecast-category" aria-label="Forecast by category — this quarter"></canvas>
+        </div>
+        <div id="drill-forecast-category" class="drill-panel hidden"></div>
+        <p class="card-footnote">
+          USD only (CurrencyIsoCode = USD, Amount &gt; 0). Bar length shows total dollars in each forecast category; hover for deal counts.
+        </p>
+      </div>
+    </section>
+
+    <!-- Section: By Product Brand -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title" id="title-product-brand">Forecast vs Closed by Product Brand — This Quarter</h2>
+        <span class="card-subtitle">Top 15 brands by total exposure · open forecast vs closed-won · click any bar to drill into that brand's deals <span id="brand-capped-note" class="card-subtitle"></span></span>
+      </div>
+      <div class="card-body">
+        <input type="text" class="chart-search" id="brand-search" list="brand-list" placeholder="Search any brand (all brands, not just the top 15)…" aria-label="Search product brands" />
+        <datalist id="brand-list"></datalist>
+        <div class="chart-container" style="height: 420px;">
+          <canvas id="chart-product-brand" aria-label="Forecast vs closed by product brand — this quarter"></canvas>
+        </div>
+        <div id="drill-product-brand" class="drill-panel hidden"></div>
+        <p class="card-footnote">
+          Product_Brands__c is a multi-select picklist — a deal listing multiple brands contributes its Amount to each. Closed-Lost deals are excluded. USD only.
+        </p>
+      </div>
+    </section>
+
+    <!-- Section: Pipeline vs Won by Rep -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title" id="title-by-rep">Pipeline vs Won by Rep — This Quarter</h2>
+        <span class="card-subtitle">Top 20 reps by total exposure · open pipeline vs closed-won for the current fiscal quarter · click any bar to drill into that rep's deals</span>
+      </div>
+      <div class="card-body">
+        <input type="text" class="chart-search" id="rep-search" list="rep-list" placeholder="Search any rep (all reps, not just the top 20)…" aria-label="Search reps" />
+        <datalist id="rep-list"></datalist>
+        <div class="chart-container" style="height: 520px;">
+          <canvas id="chart-by-rep" aria-label="Pipeline vs won by rep — this quarter"></canvas>
+        </div>
+        <div id="drill-by-rep" class="drill-panel hidden"></div>
+        <p class="card-footnote">
+          USD only (CurrencyIsoCode = USD, Amount &gt; 0). Pipeline = open opportunities; Won = closed-won. Reps ranked by combined total.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================ -->
+  <!-- Footer                                                       -->
+  <!-- ============================================================ -->
+  <footer class="app-footer">
+    <span>Advantive · Sales Intelligence Dashboard</span>
+    <span>Advisory only. No autonomous Salesforce writes.</span>
+  </footer>
+
+  <!-- ============ Embedded ADA (realtime, dashboard-aware) ============ -->
+  <style>
+    #ada-launcher { position: fixed; right: 22px; bottom: 22px; z-index: 900; background:#FF5F00; color:#fff; border:none; border-radius:28px; padding:15px 24px; font-weight:700; font-size:17px; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.35); }
+    #ada-embed { position: fixed; right: 22px; bottom: 78px; z-index: 900; width: 360px; max-width: calc(100vw - 44px); background:#0b1b33; color:#eaf2ff; border:1px solid rgba(128,202,255,.25); border-radius:14px; box-shadow:0 14px 40px rgba(0,0,0,.5); overflow:hidden; }
+    #ada-embed[hidden]{ display:none; }
+    .ada-embed-head { display:flex; align-items:center; justify-content:space-between; padding:10px 14px; background:#011E41; border-bottom:1px solid rgba(128,202,255,.18); font-size:13px; letter-spacing:.04em; }
+    .ada-embed-head button { background:none; border:none; color:#9fb6d6; font-size:18px; cursor:pointer; }
+    .ada-embed-orb { display:block; margin:6px auto 0; width:150px; height:150px; }
+    #ada-embed #orb-status { text-align:center; font-size:10px; letter-spacing:.18em; color:#7fa7d6; margin-top:-4px; }
+    .ada-embed-controls { display:flex; align-items:center; gap:8px; padding:6px 14px; flex-wrap:wrap; font-size:12px; }
+    .ada-embed-controls button { border:none; border-radius:7px; padding:7px 12px; font-weight:700; cursor:pointer; }
+    #ada-embed #rt-connect { background:#FF5F00; color:#fff; }
+    #ada-embed #rt-hangup { background:#33405a; color:#fff; }
+    #ada-embed #rt-hangup:disabled { opacity:.45; cursor:default; }
+    #ada-embed #rt-dot { display:inline-block; width:8px;height:8px;border-radius:50%;background:#8894a8;margin-right:5px; }
+    #ada-embed #rt-dot.live{ background:#2ecc71; } #ada-embed #rt-dot.err{ background:#e74c3c; }
+    #ada-embed #transcript { max-height:220px; overflow-y:auto; padding:10px 14px; display:flex; flex-direction:column; gap:8px; }
+    #ada-embed .msg { max-width:88%; padding:7px 11px; border-radius:10px; font-size:12.5px; line-height:1.4; white-space:pre-wrap; }
+    #ada-embed .msg.user { align-self:flex-end; background:rgba(200,230,237,.16); color:#fff; }
+    #ada-embed .msg.jarvis { align-self:flex-start; background:rgba(53,58,69,.9); color:#eaf2ff; }
+    #ada-embed .msg .who { display:block; font-size:9px; letter-spacing:.14em; color:#7fa7d6; margin-bottom:2px; }
+    #ada-embed .console-form { display:flex; gap:6px; padding:10px 14px; border-top:1px solid rgba(128,202,255,.15); }
+    #ada-embed #chat-input { flex:1; background:#0e2140; border:1px solid rgba(128,202,255,.25); color:#eaf2ff; border-radius:7px; padding:8px 10px; font-size:13px; }
+    #ada-embed #send-btn { background:#33405a; color:#fff; border:none; border-radius:7px; padding:8px 12px; cursor:pointer; }
+    #back-to-top { position: fixed; left: 22px; bottom: 22px; z-index: 890; display: none; width: 42px; height: 42px; border: none; border-radius: 50%; background:#33405a; color:#fff; font-size: 20px; line-height: 42px; text-align: center; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.35); }
+    #back-to-top.show { display: block; }
+  </style>
+
+  <button id="ada-launcher" type="button">&#127908; Ask ADA</button>
+  <button id="back-to-top" type="button" title="Back to top" aria-label="Back to top">&#8593;</button>
+  <aside id="ada-embed" hidden aria-label="ADA assistant">
+    <div class="ada-embed-head">
+      <span>A.D.A. &middot; reads this view</span>
+      <button id="ada-embed-close" title="Close" aria-label="Close">&times;</button>
+    </div>
+    <canvas id="jarvis-orb" class="ada-embed-orb" width="300" height="300" role="img" aria-label="ADA orb"></canvas>
+    <div id="orb-status">OFFLINE</div>
+    <div class="ada-embed-controls">
+      <button type="button" id="rt-connect">Start talking</button>
+      <button type="button" id="rt-hangup" disabled>Stop</button>
+      <span><span id="rt-dot"></span><span id="rt-state">idle</span></span>
+    </div>
+    <div id="transcript" aria-live="polite"></div>
+    <form id="chat-form" class="console-form" autocomplete="off">
+      <input type="text" id="chat-input" placeholder="Ask about this view&hellip;" />
+      <button type="submit" id="send-btn">Send</button>
+    </form>
+  </aside>
+  <audio id="rt-audio" autoplay></audio>
+
+  <script>
+    (function () {
+      var btt = document.getElementById('back-to-top');
+      if (!btt) return;
+      window.addEventListener('scroll', function () {
+        if (window.scrollY > 400) btt.classList.add('show'); else btt.classList.remove('show');
+      });
+      btt.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    })();
+  </script>
+
+  <script src="/dashboard.js"></script>
+  <script src="/jarvis-rt.js"></script>
+  <script>
+    (function () {
+      var launch = document.getElementById('ada-launcher');
+      var panel = document.getElementById('ada-embed');
+      var close = document.getElementById('ada-embed-close');
+      if (launch && panel) launch.addEventListener('click', function () { panel.hidden = !panel.hidden; });
+      if (close && panel) close.addEventListener('click', function () { panel.hidden = true; });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A.D.A. — Realtime (experimental)</title>
+  <link rel="stylesheet" href="jarvis.css" />
+  <style>
+    .rt-bar { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:10px 0 6px; }
+    .rt-btn { cursor:pointer; border:none; border-radius:8px; padding:10px 18px; font-weight:700; letter-spacing:.03em; }
+    .rt-connect { background:#FF5F00; color:#fff; }
+    .rt-disconnect { background:#33405a; color:#fff; }
+    .rt-btn:disabled { opacity:.45; cursor:default; }
+    .rt-status { font-size:13px; opacity:.85; }
+    .rt-dot { display:inline-block; width:9px; height:9px; border-radius:50%; background:#8894a8; margin-right:7px; vertical-align:middle; }
+    .rt-dot.live { background:#2ecc71; box-shadow:0 0 8px #2ecc71; }
+    .rt-dot.err  { background:#e74c3c; }
+    .rt-badge { font-size:11px; text-transform:uppercase; letter-spacing:.08em; background:#33405a; color:#cfe4ff; padding:2px 8px; border-radius:10px; }
+  </style>
+</head>
+<body>
+  <div class="hud">
+    <header class="hud-header">
+      <a class="back-link" href="/">&larr; Dashboard</a>
+      <a class="back-link" href="jarvis.html" style="margin-left:14px;">Classic ADA</a>
+      <div class="title-block">
+        <h1 class="jarvis-title">A.D.A.</h1>
+        <div class="subtitle">
+          <span class="pulse-dot"></span>
+          REALTIME VOICE &middot; <span class="rt-badge">EXPERIMENTAL</span>
+        </div>
+      </div>
+      <div class="corner-decor" aria-hidden="true"></div>
+    </header>
+
+    <section class="orb-stage">
+      <canvas id="jarvis-orb" class="orb-canvas" width="640" height="640"
+              role="img" aria-label="A.D.A. realtime orb"></canvas>
+      <div class="orb-status" id="orb-status">OFFLINE</div>
+    </section>
+
+    <section class="console">
+      <div class="console-head">
+        <span class="card-title">A.D.A. REALTIME CONSOLE</span>
+      </div>
+      <div class="rt-bar">
+        <button type="button" id="rt-connect" class="rt-btn rt-connect">Start talking</button>
+        <button type="button" id="rt-disconnect" class="rt-btn rt-disconnect" disabled>Stop</button>
+        <span class="rt-status"><span class="rt-dot" id="rt-dot"></span><span id="rt-status">Idle — press “Start talking”.</span></span>
+      </div>
+      <div class="transcript" id="transcript" aria-live="polite"></div>
+    </section>
+  </div>
+
+  <audio id="rt-audio" autoplay></audio>
+  <script src="jarvis-realtime.js"></script>
+</body>
+</html>

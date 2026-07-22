@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A.D.A. — Sales Intelligence (Realtime)</title>
+  <link rel="stylesheet" href="jarvis.css" />
+  <style>
+    .rt-badge { font-size:11px; text-transform:uppercase; letter-spacing:.08em; background:#33405a; color:#cfe4ff; padding:2px 8px; border-radius:10px; }
+    .rt-controls { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+    .rt-btn { cursor:pointer; border:none; border-radius:8px; padding:8px 16px; font-weight:700; letter-spacing:.03em; }
+    .rt-connect { background:#FF5F00; color:#fff; }
+    .rt-hangup { background:#33405a; color:#fff; }
+    .rt-btn:disabled { opacity:.45; cursor:default; }
+    .rt-state { font-size:12px; opacity:.85; }
+    .rt-dot { display:inline-block; width:9px; height:9px; border-radius:50%; background:#8894a8; margin-right:6px; vertical-align:middle; }
+    .rt-dot.live { background:#2ecc71; box-shadow:0 0 8px #2ecc71; }
+    .rt-dot.err  { background:#e74c3c; }
+  </style>
+</head>
+<body>
+  <!-- ============ RECENTS DRAWER ============ -->
+  <div class="recents-scrim" id="recents-scrim" hidden></div>
+  <aside class="recents-drawer" id="recents-drawer" aria-label="Recent conversations" hidden>
+    <div class="recents-head">
+      <span class="recents-title">RECENTS</span>
+      <button type="button" id="recents-close" class="recents-close" title="Close" aria-label="Close">&times;</button>
+    </div>
+    <button type="button" id="new-chat-btn" class="new-chat-btn">+ New chat</button>
+    <div class="recents-list" id="recents-list" aria-live="polite"></div>
+  </aside>
+
+  <div class="hud">
+    <!-- ============ HEADER ============ -->
+    <header class="hud-header">
+      <a class="back-link" href="/">&larr; Dashboard</a>
+      <button type="button" id="recents-toggle" class="recents-toggle" title="Recent conversations" aria-label="Recent conversations" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        </svg>
+        <span>Recents</span>
+      </button>
+      <div class="title-block">
+        <h1 class="jarvis-title">A.D.A.</h1>
+        <div class="subtitle">
+          <span class="pulse-dot"></span>
+          SALES INTELLIGENCE &middot; <span class="rt-badge">REALTIME</span>
+        </div>
+      </div>
+      <div class="corner-decor" aria-hidden="true"></div>
+    </header>
+
+    <!-- ============ ORB ============ -->
+    <section class="orb-stage">
+      <canvas id="jarvis-orb" class="orb-canvas"
+              width="640" height="640"
+              role="img" aria-label="A.D.A. realtime orb"
+              title="Click to start talking to A.D.A."></canvas>
+      <div class="orb-status" id="orb-status">OFFLINE</div>
+    </section>
+
+    <!-- ============ CONSOLE ============ -->
+    <section class="console">
+      <div class="console-head">
+        <span class="card-title">A.D.A. REALTIME CONSOLE</span>
+        <div class="rt-controls">
+          <button type="button" id="rt-connect" class="rt-btn rt-connect">Start talking</button>
+          <button type="button" id="rt-hangup" class="rt-btn rt-hangup" disabled>Stop</button>
+          <span class="rt-state"><span class="rt-dot" id="rt-dot"></span><span id="rt-state">Press “Start talking”.</span></span>
+          <a href="jarvis-classic.html" title="Switch to classic ADA" style="margin-left:auto;font-size:12px;color:#80CAFF;text-decoration:none;">Classic ADA →</a>
+        </div>
+      </div>
+      <div class="transcript" id="transcript" aria-live="polite"></div>
+      <form class="console-form" id="chat-form" autocomplete="off">
+        <input type="text" id="chat-input" class="chat-input" placeholder="Talk to ADA — or type here and press Send" />
+        <button type="submit" class="send-btn" id="send-btn">SEND</button>
+      </form>
+    </section>
+  </div>
+
+  <audio id="rt-audio" autoplay></audio>
+  <script src="jarvis-rt.js"></script>
+</body>
+</html>

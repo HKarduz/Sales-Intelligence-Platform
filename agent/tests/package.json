@@ -1,0 +1,16 @@
+{
+  "name": "tests",
+  "version": "1.0.0",
+  "description": "These tests call the **ChatGPT Workspace agent** (the one living in ChatGPT, with your skills) through its API channel, capture its answers, and grade them automatically. ADA (the separate voice/dashboard app) is not involved here.",
+  "main": "login.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "playwright": "^1.61.1"
+  }
+}

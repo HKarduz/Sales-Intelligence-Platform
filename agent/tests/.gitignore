@@ -1,0 +1,6 @@
+# Test-runner local files — never commit these
+node_modules/
+chatgpt-profile/
+auth.json
+.env
+package-lock.json

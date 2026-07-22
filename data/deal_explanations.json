@@ -1,0 +1,106 @@
+[
+  {
+    "id": "OPP-007",
+    "name": "Aperture Science - Distribution Platform",
+    "score": 30,
+    "label": "Critical",
+    "summary": "Aperture Science - Distribution Platform is a $100,000 Proposal deal owned by Sarah Chen. Health: Critical (30/100). Signals: Activity is stale (35 days since last touch); No next step recorded; Close date slipped past (5 days ago); Late-stage deal vs Epicor with slowing engagement.",
+    "recommended_action": "Escalate to manager today. Schedule a deal review call this week."
+  },
+  {
+    "id": "OPP-011",
+    "name": "Acme Manufacturing - Cloud Migration",
+    "score": 35,
+    "label": "Critical",
+    "summary": "Acme Manufacturing - Cloud Migration is a $100,000 Proposal deal owned by Jamie Patel. Health: Critical (35/100). Signals: Stalled \u2014 no activity in 90 days; No next step recorded; Late-stage deal vs Epicor with slowing engagement.",
+    "recommended_action": "Escalate to manager today. Schedule a deal review call this week."
+  },
+  {
+    "id": "OPP-010",
+    "name": "Tyrell Corp - Cloud Migration",
+    "score": 45,
+    "label": "At Risk",
+    "summary": "Tyrell Corp - Cloud Migration is a $250,000 Qualification deal owned by Sarah Chen. Health: At Risk (45/100). Signals: Stalled \u2014 no activity in 75 days; No next step recorded.",
+    "recommended_action": "Reach out to the buyer this week to clarify next step and timing."
+  },
+  {
+    "id": "OPP-008",
+    "name": "Tyrell Corp - New Implementation",
+    "score": 65,
+    "label": "Watch",
+    "summary": "Tyrell Corp - New Implementation is a $100,000 Negotiation deal owned by Alex Kim. Health: Watch (65/100). Signals: Engagement slowing (28 days since last touch); No next step recorded; Late-stage deal vs Acumatica with slowing engagement.",
+    "recommended_action": "Confirm next step is on the calendar; log an activity within 7 days."
+  },
+  {
+    "id": "OPP-009",
+    "name": "Wayne Enterprises - Cloud Migration",
+    "score": 65,
+    "label": "Watch",
+    "summary": "Wayne Enterprises - Cloud Migration is a $500,000 Needs Analysis deal owned by Sarah Chen. Health: Watch (65/100). Signals: Activity is stale (45 days since last touch); No next step recorded.",
+    "recommended_action": "Confirm next step is on the calendar; log an activity within 7 days."
+  },
+  {
+    "id": "OPP-018",
+    "name": "Initech Solutions - ERP Upgrade",
+    "score": 85,
+    "label": "Healthy",
+    "summary": "Initech Solutions - ERP Upgrade is a $100,000 Prospecting deal owned by Alex Kim. Health: Healthy (85/100). Signals: No next step recorded.",
+    "recommended_action": "On track. Continue current motion."
+  },
+  {
+    "id": "OPP-001",
+    "name": "Wonka Corp - License Renewal",
+    "score": 100,
+    "label": "Healthy",
+    "summary": "Wonka Corp - License Renewal is a $50,000 Negotiation deal owned by Mike Rodriguez. Health: Healthy (100/100). Signals: no significant risks detected.",
+    "recommended_action": "On track. Continue current motion."
+  },
+  {
+    "id": "OPP-002",
+    "name": "Globex Industries - Cloud Migration",
+    "score": 100,
+    "label": "Healthy",
+    "summary": "Globex Industries - Cloud Migration is a $250,000 Proposal deal owned by Sarah Chen. Health: Healthy (100/100). Signals: no significant risks detected.",
+    "recommended_action": "On track. Continue current motion."
+  },
+  {
+    "id": "OPP-003",
+    "name": "Globex Industries - New Implementation",
+    "score": 100,
+    "label": "Healthy",
+    "summary": "Globex Industries - New Implementation is a $25,000 Negotiation deal owned by Sarah Chen. Health: Healthy (100/100). Signals: no significant risks detected.",
+    "recommended_action": "On track. Continue current motion."
+  },
+  {
+    "id": "OPP-004",
+    "name": "Wonka Corp - New Implementation",
+    "score": 100,
+    "label": "Healthy",
+    "summary": "Wonka Corp - New Implementation is a $50,000 Proposal deal owned by Alex Kim. Health: Healthy (100/100). Signals: no significant risks detected.",
+    "recommended_action": "On track. Continue current motion."
+  },
+  {
+    "id": "OPP-005",
+    "name": "Wonka Corp - Cloud Migration",
+    "score": 100,
+    "label": "Healthy",
+    "summary": "Wonka Corp - Cloud Migration is a $50,000 Needs Analysis deal owned by Taylor Brown. Health: Healthy (100/100). Signals: no significant risks detected.",
+    "recommended_action": "On track. Continue current motion."
+  },
+  {
+    "id": "OPP-006",
+    "name": "Cyberdyne Systems - Distribution Platform",
+    "score": 100,
+    "label": "Healthy",
+    "summary": "Cyberdyne Systems - Distribution Platform is a $100,000 Qualification deal owned by Alex Kim. Health: Healthy (100/100). Signals: no significant risks detected.",
+    "recommended_action": "On track. Continue current motion."
+  },
+  {
+    "id": "OPP-017",
+    "name": "Wayne Enterprises - Module Expansion",
+    "score": 100,
+    "label": "Healthy",
+    "summary": "Wayne Enterprises - Module Expansion is a $50,000 Prospecting deal owned by Sarah Chen. Health: Healthy (100/100). Signals: no significant risks detected.",
+    "recommended_action": "On track. Continue current motion."
+  }
+]

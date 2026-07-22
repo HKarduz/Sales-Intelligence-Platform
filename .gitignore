@@ -1,0 +1,26 @@
+# Python virtual environment — installed packages, not source code
+.venv/
+
+# Python's compiled bytecode cache
+__pycache__/
+*.pyc
+
+# Environment variables and secrets — NEVER commit
+.env
+
+# OS junk files
+.DS_Store
+Thumbs.db
+.venv/
+__pycache__/
+*.pyc
+
+# Media / generated report artifacts — kept locally, not in the repo
+*.mp4
+*.png
+*.jpg
+*.jpeg
+*.docx
+*.pptx
+*.xlsx
+REPORT*.pdf

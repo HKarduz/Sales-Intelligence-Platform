@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A.D.A. — Sales Intelligence (Classic)</title>
+  <link rel="stylesheet" href="jarvis.css" />
+</head>
+<body>
+  <!-- ============ RECENTS DRAWER ============ -->
+  <div class="recents-scrim" id="recents-scrim" hidden></div>
+  <aside class="recents-drawer" id="recents-drawer" aria-label="Recent conversations" hidden>
+    <div class="recents-head">
+      <span class="recents-title">RECENTS</span>
+      <button type="button" id="recents-close" class="recents-close" title="Close" aria-label="Close">&times;</button>
+    </div>
+    <button type="button" id="new-chat-btn" class="new-chat-btn">+ New chat</button>
+    <div class="recents-list" id="recents-list" aria-live="polite"></div>
+  </aside>
+
+  <div class="hud">
+    <!-- ============ HEADER ============ -->
+    <header class="hud-header">
+      <a class="back-link" href="/">&larr; Dashboard</a>
+      <button type="button" id="recents-toggle" class="recents-toggle" title="Recent conversations" aria-label="Recent conversations" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        </svg>
+        <span>Recents</span>
+      </button>
+      <div class="title-block">
+        <h1 class="jarvis-title">A.D.A.</h1>
+        <div class="subtitle">
+          <span class="pulse-dot"></span>
+          SALES INTELLIGENCE &middot; CLASSIC
+        </div>
+      </div>
+      <div class="corner-decor" aria-hidden="true"></div>
+    </header>
+
+    <!-- ============ ORB ============ -->
+    <section class="orb-stage">
+      <canvas id="jarvis-orb" class="orb-canvas"
+              width="640" height="640"
+              role="img" aria-label="A.D.A. voice orb"
+              title="Click to speak to A.D.A."></canvas>
+      <div class="orb-status" id="orb-status">IDLE</div>
+    </section>
+
+    <!-- ============ CONSOLE ============ -->
+    <section class="console">
+      <div class="console-head">
+        <span class="card-title">A.D.A. CONSOLE</span>
+        <button type="button" id="stop-speaking-btn" title="Stop ADA speaking">&#9632; Stop</button>
+        <label class="speak-toggle">
+          <input type="checkbox" id="handsfree-toggle" checked />
+          <span>Hands-free</span>
+        </label>
+        <label class="speak-toggle">
+          <input type="checkbox" id="speak-toggle" checked />
+          <span>Speak</span>
+        </label>
+        <label class="speak-toggle">
+          <input type="checkbox" id="aivoice-toggle" checked />
+          <span>AI voice</span>
+        </label>
+        <a href="jarvis.html" title="Realtime voice ADA" style="margin-left:auto;font-size:12px;color:#80CAFF;text-decoration:none;">&#9889; Realtime ADA &rarr;</a>
+      </div>
+      <div class="transcript" id="transcript" aria-live="polite"></div>
+      <form class="console-form" id="chat-form" autocomplete="off">
+        <button type="button" class="mic-btn" id="mic-btn" title="Speak to ADA" aria-label="Voice input">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3z" fill="currentColor"/>
+            <path d="M5 11a7 7 0 0 0 14 0M12 18v3" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <input type="text" id="chat-input" class="chat-input" placeholder="Speak freely, sir. How may I help?" />
+        <button type="submit" class="send-btn" id="send-btn">SEND</button>
+      </form>
+    </section>
+  </div>
+
+  <script src="jarvis.js"></script>
+</body>
+</html>

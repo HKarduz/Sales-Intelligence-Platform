@@ -1,0 +1,107 @@
+[
+  {
+    "id": "ACC-001",
+    "name": "Acme Manufacturing",
+    "industry": "Manufacturing",
+    "segment": "Enterprise",
+    "region": "NA"
+  },
+  {
+    "id": "ACC-002",
+    "name": "Globex Industries",
+    "industry": "Distribution",
+    "segment": "Enterprise",
+    "region": "NA"
+  },
+  {
+    "id": "ACC-003",
+    "name": "Initech Solutions",
+    "industry": "Software",
+    "segment": "Mid-Market",
+    "region": "NA"
+  },
+  {
+    "id": "ACC-004",
+    "name": "Umbrella Group",
+    "industry": "Manufacturing",
+    "segment": "Enterprise",
+    "region": "EMEA"
+  },
+  {
+    "id": "ACC-005",
+    "name": "Hooli Tech",
+    "industry": "Software",
+    "segment": "Enterprise",
+    "region": "NA"
+  },
+  {
+    "id": "ACC-006",
+    "name": "Pied Piper",
+    "industry": "Software",
+    "segment": "Mid-Market",
+    "region": "NA"
+  },
+  {
+    "id": "ACC-007",
+    "name": "Stark Industries",
+    "industry": "Manufacturing",
+    "segment": "Enterprise",
+    "region": "NA"
+  },
+  {
+    "id": "ACC-008",
+    "name": "Wayne Enterprises",
+    "industry": "Distribution",
+    "segment": "Enterprise",
+    "region": "NA"
+  },
+  {
+    "id": "ACC-009",
+    "name": "Wonka Corp",
+    "industry": "Food & Beverage",
+    "segment": "Mid-Market",
+    "region": "NA"
+  },
+  {
+    "id": "ACC-010",
+    "name": "Cyberdyne Systems",
+    "industry": "Manufacturing",
+    "segment": "Mid-Market",
+    "region": "APAC"
+  },
+  {
+    "id": "ACC-011",
+    "name": "Tyrell Corp",
+    "industry": "Software",
+    "segment": "SMB",
+    "region": "NA"
+  },
+  {
+    "id": "ACC-012",
+    "name": "Massive Dynamic",
+    "industry": "Distribution",
+    "segment": "Enterprise",
+    "region": "EMEA"
+  },
+  {
+    "id": "ACC-013",
+    "name": "Aperture Science",
+    "industry": "Manufacturing",
+    "segment": "Mid-Market",
+    "region": "NA"
+  },
+  {
+    "id": "ACC-014",
+    "name": "InGen Bio",
+    "industry": "Healthcare",
+    "segment": "Mid-Market",
+    "region": "NA"
+  },
+  {
+    "id": "ACC-015",
+    "name": "Soylent Foods",
+    "industry": "Food & Beverage",
+    "segment": "SMB",
+    "region": "NA"
+  }
+]

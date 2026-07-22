@@ -1,0 +1,602 @@
+[
+  {
+    "id": "ACT-0001",
+    "opportunity_id": "OPP-001",
+    "type": "Email",
+    "date": "2026-05-08",
+    "subject": "Email re: Wonka Corp - License Renewal",
+    "outcome": "Need to bring in technical team"
+  },
+  {
+    "id": "ACT-0002",
+    "opportunity_id": "OPP-001",
+    "type": "Meeting",
+    "date": "2026-04-17",
+    "subject": "Meeting re: Wonka Corp - License Renewal",
+    "outcome": "Discussed competitor comparison"
+  },
+  {
+    "id": "ACT-0003",
+    "opportunity_id": "OPP-001",
+    "type": "Meeting",
+    "date": "2026-04-26",
+    "subject": "Meeting re: Wonka Corp - License Renewal",
+    "outcome": "Discussed competitor comparison"
+  },
+  {
+    "id": "ACT-0004",
+    "opportunity_id": "OPP-001",
+    "type": "Email",
+    "date": "2026-05-13",
+    "subject": "Email re: Wonka Corp - License Renewal",
+    "outcome": "Discussed pricing concerns"
+  },
+  {
+    "id": "ACT-0005",
+    "opportunity_id": "OPP-001",
+    "type": "Email",
+    "date": "2026-05-11",
+    "subject": "Email re: Wonka Corp - License Renewal",
+    "outcome": "Customer engaged, asked for follow-up"
+  },
+  {
+    "id": "ACT-0006",
+    "opportunity_id": "OPP-001",
+    "type": "Meeting",
+    "date": "2026-04-24",
+    "subject": "Meeting re: Wonka Corp - License Renewal",
+    "outcome": "Awaiting response"
+  },
+  {
+    "id": "ACT-0007",
+    "opportunity_id": "OPP-002",
+    "type": "Meeting",
+    "date": "2026-05-05",
+    "subject": "Meeting re: Globex Industries - Cloud Migration",
+    "outcome": "Customer engaged, asked for follow-up"
+  },
+  {
+    "id": "ACT-0008",
+    "opportunity_id": "OPP-002",
+    "type": "Call",
+    "date": "2026-04-27",
+    "subject": "Call re: Globex Industries - Cloud Migration",
+    "outcome": "Need to bring in technical team"
+  },
+  {
+    "id": "ACT-0009",
+    "opportunity_id": "OPP-002",
+    "type": "Meeting",
+    "date": "2026-04-16",
+    "subject": "Meeting re: Globex Industries - Cloud Migration",
+    "outcome": "Awaiting response"
+  },
+  {
+    "id": "ACT-0010",
+    "opportunity_id": "OPP-002",
+    "type": "Call",
+    "date": "2026-05-14",
+    "subject": "Call re: Globex Industries - Cloud Migration",
+    "outcome": "Awaiting response"
+  },
+  {
+    "id": "ACT-0011",
+    "opportunity_id": "OPP-003",
+    "type": "Call",
+    "date": "2026-05-16",
+    "subject": "Call re: Globex Industries - New Implementation",
+    "outcome": "Awaiting response"
+  },
+  {
+    "id": "ACT-0012",
+    "opportunity_id": "OPP-003",
+    "type": "Call",
+    "date": "2026-04-27",
+    "subject": "Call re: Globex Industries - New Implementation",
+    "outcome": "Discussed pricing concerns"
+  },
+  {
+    "id": "ACT-0013",
+    "opportunity_id": "OPP-003",
+    "type": "Email",
+    "date": "2026-05-15",
+    "subject": "Email re: Globex Industries - New Implementation",
+    "outcome": "Awaiting response"
+  },
+  {
+    "id": "ACT-0014",
+    "opportunity_id": "OPP-003",
+    "type": "Call",
+    "date": "2026-04-30",
+    "subject": "Call re: Globex Industries - New Implementation",
+    "outcome": "Awaiting response"
+  },
+  {
+    "id": "ACT-0015",
+    "opportunity_id": "OPP-004",
+    "type": "Meeting",
+    "date": "2026-05-14",
+    "subject": "Meeting re: Wonka Corp - New Implementation",
+    "outcome": "Need to bring in technical team"
+  },
+  {
+    "id": "ACT-0016",
+    "opportunity_id": "OPP-004",
+    "type": "Meeting",
+    "date": "2026-04-28",
+    "subject": "Meeting re: Wonka Corp - New Implementation",
+    "outcome": "Awaiting response"
+  },
+  {
+    "id": "ACT-0017",
+    "opportunity_id": "OPP-004",
+    "type": "Meeting",
+    "date": "2026-05-06",
+    "subject": "Meeting re: Wonka Corp - New Implementation",
+    "outcome": "Demo went well"
+  },
+  {
+    "id": "ACT-0018",
+    "opportunity_id": "OPP-004",
+    "type": "Call",
+    "date": "2026-04-25",
+    "subject": "Call re: Wonka Corp - New Implementation",
+    "outcome": "Discussed competitor comparison"
+  },
+  {
+    "id": "ACT-0019",
+    "opportunity_id": "OPP-005",
+    "type": "Call",
+    "date": "2026-05-06",
+    "subject": "Call re: Wonka Corp - Cloud Migration",
+    "outcome": "Need to bring in technical team"
+  },
+  {
+    "id": "ACT-0020",
+    "opportunity_id": "OPP-005",
+    "type": "Call",
+    "date": "2026-04-23",
+    "subject": "Call re: Wonka Corp - Cloud Migration",
+    "outcome": "Discussed competitor comparison"
+  },
+  {
+    "id": "ACT-0021",
+    "opportunity_id": "OPP-005",
+    "type": "Email",
+    "date": "2026-04-30",
+    "subject": "Email re: Wonka Corp - Cloud Migration",
+    "outcome": "Demo went well"
+  },
+  {
+    "id": "ACT-0022",
+    "opportunity_id": "OPP-005",
+    "type": "Call",
+    "date": "2026-05-14",
+    "subject": "Call re: Wonka Corp - Cloud Migration",
+    "outcome": "Need to bring in technical team"
+  },
+  {
+    "id": "ACT-0023",
+    "opportunity_id": "OPP-005",
+    "type": "Meeting",
+    "date": "2026-04-26",
+    "subject": "Meeting re: Wonka Corp - Cloud Migration",
+    "outcome": "Customer engaged, asked for follow-up"
+  },
+  {
+    "id": "ACT-0024",
+    "opportunity_id": "OPP-005",
+    "type": "Call",
+    "date": "2026-04-27",
+    "subject": "Call re: Wonka Corp - Cloud Migration",
+    "outcome": "Discussed pricing concerns"
+  },
+  {
+    "id": "ACT-0025",
+    "opportunity_id": "OPP-006",
+    "type": "Email",
+    "date": "2026-05-09",
+    "subject": "Email re: Cyberdyne Systems - Distribution Platfor",
+    "outcome": "Demo went well"
+  },
+  {
+    "id": "ACT-0026",
+    "opportunity_id": "OPP-006",
+    "type": "Call",
+    "date": "2026-04-15",
+    "subject": "Call re: Cyberdyne Systems - Distribution Platfor",
+    "outcome": "Discussed pricing concerns"
+  },
+  {
+    "id": "ACT-0027",
+    "opportunity_id": "OPP-006",
+    "type": "Email",
+    "date": "2026-05-04",
+    "subject": "Email re: Cyberdyne Systems - Distribution Platfor",
+    "outcome": "Discussed pricing concerns"
+  },
+  {
+    "id": "ACT-0028",
+    "opportunity_id": "OPP-006",
+    "type": "Email",
+    "date": "2026-04-17",
+    "subject": "Email re: Cyberdyne Systems - Distribution Platfor",
+    "outcome": "Awaiting response"
+  },
+  {
+    "id": "ACT-0029",
+    "opportunity_id": "OPP-006",
+    "type": "Meeting",
+    "date": "2026-05-04",
+    "subject": "Meeting re: Cyberdyne Systems - Distribution Platfor",
+    "outcome": "Awaiting response"
+  },
+  {
+    "id": "ACT-0030",
+    "opportunity_id": "OPP-006",
+    "type": "Meeting",
+    "date": "2026-04-27",
+    "subject": "Meeting re: Cyberdyne Systems - Distribution Platfor",
+    "outcome": "Customer engaged, asked for follow-up"
+  },
+  {
+    "id": "ACT-0031",
+    "opportunity_id": "OPP-006",
+    "type": "Meeting",
+    "date": "2026-04-17",
+    "subject": "Meeting re: Cyberdyne Systems - Distribution Platfor",
+    "outcome": "Awaiting response"
+  },
+  {
+    "id": "ACT-0032",
+    "opportunity_id": "OPP-006",
+    "type": "Email",
+    "date": "2026-04-14",
+    "subject": "Email re: Cyberdyne Systems - Distribution Platfor",
+    "outcome": "Discussed competitor comparison"
+  },
+  {
+    "id": "ACT-0033",
+    "opportunity_id": "OPP-007",
+    "type": "Call",
+    "date": "2026-04-07",
+    "subject": "Call re: Aperture Science - Distribution Platform",
+    "outcome": "Customer engaged, asked for follow-up"
+  },
+  {
+    "id": "ACT-0034",
+    "opportunity_id": "OPP-007",
+    "type": "Call",
+    "date": "2026-03-23",
+    "subject": "Call re: Aperture Science - Distribution Platform",
+    "outcome": "Awaiting response"
+  },
+  {
+    "id": "ACT-0035",
+    "opportunity_id": "OPP-008",
+    "type": "Email",
+    "date": "2026-04-13",
+    "subject": "Email re: Tyrell Corp - New Implementation",
+    "outcome": "Awaiting response"
+  },
+  {
+    "id": "ACT-0036",
+    "opportunity_id": "OPP-008",
+    "type": "Call",
+    "date": "2026-03-31",
+    "subject": "Call re: Tyrell Corp - New Implementation",
+    "outcome": "Demo went well"
+  },
+  {
+    "id": "ACT-0037",
+    "opportunity_id": "OPP-010",
+    "type": "Meeting",
+    "date": "2026-02-07",
+    "subject": "Meeting re: Tyrell Corp - Cloud Migration",
+    "outcome": "Demo went well"
+  },
+  {
+    "id": "ACT-0038",
+    "opportunity_id": "OPP-010",
+    "type": "Meeting",
+    "date": "2026-02-19",
+    "subject": "Meeting re: Tyrell Corp - Cloud Migration",
+    "outcome": "Demo went well"
+  },
+  {
+    "id": "ACT-0039",
+    "opportunity_id": "OPP-012",
+    "type": "Meeting",
+    "date": "2026-05-02",
+    "subject": "Meeting re: Umbrella Group - Distribution Platform",
+    "outcome": "Demo went well"
+  },
+  {
+    "id": "ACT-0040",
+    "opportunity_id": "OPP-012",
+    "type": "Call",
+    "date": "2026-05-15",
+    "subject": "Call re: Umbrella Group - Distribution Platform",
+    "outcome": "Demo went well"
+  },
+  {
+    "id": "ACT-0041",
+    "opportunity_id": "OPP-012",
+    "type": "Call",
+    "date": "2026-04-25",
+    "subject": "Call re: Umbrella Group - Distribution Platform",
+    "outcome": "Demo went well"
+  },
+  {
+    "id": "ACT-0042",
+    "opportunity_id": "OPP-012",
+    "type": "Call",
+    "date": "2026-04-22",
+    "subject": "Call re: Umbrella Group - Distribution Platform",
+    "outcome": "Need to bring in technical team"
+  },
+  {
+    "id": "ACT-0043",
+    "opportunity_id": "OPP-013",
+    "type": "Meeting",
+    "date": "2026-04-27",
+    "subject": "Meeting re: Initech Solutions - Distribution Platfor",
+    "outcome": "Awaiting response"
+  },
+  {
+    "id": "ACT-0044",
+    "opportunity_id": "OPP-013",
+    "type": "Call",
+    "date": "2026-05-07",
+    "subject": "Call re: Initech Solutions - Distribution Platfor",
+    "outcome": "Customer engaged, asked for follow-up"
+  },
+  {
+    "id": "ACT-0045",
+    "opportunity_id": "OPP-013",
+    "type": "Meeting",
+    "date": "2026-04-12",
+    "subject": "Meeting re: Initech Solutions - Distribution Platfor",
+    "outcome": "Discussed pricing concerns"
+  },
+  {
+    "id": "ACT-0046",
+    "opportunity_id": "OPP-013",
+    "type": "Meeting",
+    "date": "2026-05-09",
+    "subject": "Meeting re: Initech Solutions - Distribution Platfor",
+    "outcome": "Demo went well"
+  },
+  {
+    "id": "ACT-0047",
+    "opportunity_id": "OPP-013",
+    "type": "Meeting",
+    "date": "2026-04-23",
+    "subject": "Meeting re: Initech Solutions - Distribution Platfor",
+    "outcome": "Discussed pricing concerns"
+  },
+  {
+    "id": "ACT-0048",
+    "opportunity_id": "OPP-013",
+    "type": "Email",
+    "date": "2026-05-06",
+    "subject": "Email re: Initech Solutions - Distribution Platfor",
+    "outcome": "Customer engaged, asked for follow-up"
+  },
+  {
+    "id": "ACT-0049",
+    "opportunity_id": "OPP-013",
+    "type": "Email",
+    "date": "2026-04-29",
+    "subject": "Email re: Initech Solutions - Distribution Platfor",
+    "outcome": "Customer engaged, asked for follow-up"
+  },
+  {
+    "id": "ACT-0050",
+    "opportunity_id": "OPP-013",
+    "type": "Email",
+    "date": "2026-05-04",
+    "subject": "Email re: Initech Solutions - Distribution Platfor",
+    "outcome": "Discussed competitor comparison"
+  },
+  {
+    "id": "ACT-0051",
+    "opportunity_id": "OPP-014",
+    "type": "Meeting",
+    "date": "2026-05-15",
+    "subject": "Meeting re: Wayne Enterprises - ERP Upgrade",
+    "outcome": "Demo went well"
+  },
+  {
+    "id": "ACT-0052",
+    "opportunity_id": "OPP-014",
+    "type": "Meeting",
+    "date": "2026-04-20",
+    "subject": "Meeting re: Wayne Enterprises - ERP Upgrade",
+    "outcome": "Need to bring in technical team"
+  },
+  {
+    "id": "ACT-0053",
+    "opportunity_id": "OPP-014",
+    "type": "Meeting",
+    "date": "2026-04-25",
+    "subject": "Meeting re: Wayne Enterprises - ERP Upgrade",
+    "outcome": "Discussed pricing concerns"
+  },
+  {
+    "id": "ACT-0054",
+    "opportunity_id": "OPP-014",
+    "type": "Call",
+    "date": "2026-04-21",
+    "subject": "Call re: Wayne Enterprises - ERP Upgrade",
+    "outcome": "Discussed pricing concerns"
+  },
+  {
+    "id": "ACT-0055",
+    "opportunity_id": "OPP-014",
+    "type": "Call",
+    "date": "2026-04-20",
+    "subject": "Call re: Wayne Enterprises - ERP Upgrade",
+    "outcome": "Need to bring in technical team"
+  },
+  {
+    "id": "ACT-0056",
+    "opportunity_id": "OPP-015",
+    "type": "Call",
+    "date": "2026-04-12",
+    "subject": "Call re: Globex Industries - Cloud Migration",
+    "outcome": "Demo went well"
+  },
+  {
+    "id": "ACT-0057",
+    "opportunity_id": "OPP-015",
+    "type": "Email",
+    "date": "2026-04-10",
+    "subject": "Email re: Globex Industries - Cloud Migration",
+    "outcome": "Discussed competitor comparison"
+  },
+  {
+    "id": "ACT-0058",
+    "opportunity_id": "OPP-016",
+    "type": "Call",
+    "date": "2026-04-22",
+    "subject": "Call re: Soylent Foods - Distribution Platform",
+    "outcome": "Discussed pricing concerns"
+  },
+  {
+    "id": "ACT-0059",
+    "opportunity_id": "OPP-016",
+    "type": "Meeting",
+    "date": "2026-04-27",
+    "subject": "Meeting re: Soylent Foods - Distribution Platform",
+    "outcome": "Need to bring in technical team"
+  },
+  {
+    "id": "ACT-0060",
+    "opportunity_id": "OPP-016",
+    "type": "Call",
+    "date": "2026-04-03",
+    "subject": "Call re: Soylent Foods - Distribution Platform",
+    "outcome": "Need to bring in technical team"
+  },
+  {
+    "id": "ACT-0061",
+    "opportunity_id": "OPP-016",
+    "type": "Call",
+    "date": "2026-04-24",
+    "subject": "Call re: Soylent Foods - Distribution Platform",
+    "outcome": "Need to bring in technical team"
+  },
+  {
+    "id": "ACT-0062",
+    "opportunity_id": "OPP-017",
+    "type": "Email",
+    "date": "2026-04-16",
+    "subject": "Email re: Wayne Enterprises - Module Expansion",
+    "outcome": "Discussed pricing concerns"
+  },
+  {
+    "id": "ACT-0063",
+    "opportunity_id": "OPP-017",
+    "type": "Call",
+    "date": "2026-05-12",
+    "subject": "Call re: Wayne Enterprises - Module Expansion",
+    "outcome": "Discussed competitor comparison"
+  },
+  {
+    "id": "ACT-0064",
+    "opportunity_id": "OPP-017",
+    "type": "Call",
+    "date": "2026-04-30",
+    "subject": "Call re: Wayne Enterprises - Module Expansion",
+    "outcome": "Demo went well"
+  },
+  {
+    "id": "ACT-0065",
+    "opportunity_id": "OPP-017",
+    "type": "Email",
+    "date": "2026-04-15",
+    "subject": "Email re: Wayne Enterprises - Module Expansion",
+    "outcome": "Customer engaged, asked for follow-up"
+  },
+  {
+    "id": "ACT-0066",
+    "opportunity_id": "OPP-017",
+    "type": "Email",
+    "date": "2026-05-01",
+    "subject": "Email re: Wayne Enterprises - Module Expansion",
+    "outcome": "Discussed competitor comparison"
+  },
+  {
+    "id": "ACT-0067",
+    "opportunity_id": "OPP-017",
+    "type": "Meeting",
+    "date": "2026-04-30",
+    "subject": "Meeting re: Wayne Enterprises - Module Expansion",
+    "outcome": "Discussed competitor comparison"
+  },
+  {
+    "id": "ACT-0068",
+    "opportunity_id": "OPP-018",
+    "type": "Email",
+    "date": "2026-04-08",
+    "subject": "Email re: Initech Solutions - ERP Upgrade",
+    "outcome": "Customer engaged, asked for follow-up"
+  },
+  {
+    "id": "ACT-0069",
+    "opportunity_id": "OPP-018",
+    "type": "Call",
+    "date": "2026-04-10",
+    "subject": "Call re: Initech Solutions - ERP Upgrade",
+    "outcome": "Demo went well"
+  },
+  {
+    "id": "ACT-0070",
+    "opportunity_id": "OPP-018",
+    "type": "Call",
+    "date": "2026-04-20",
+    "subject": "Call re: Initech Solutions - ERP Upgrade",
+    "outcome": "Demo went well"
+  },
+  {
+    "id": "ACT-0071",
+    "opportunity_id": "OPP-018",
+    "type": "Call",
+    "date": "2026-05-05",
+    "subject": "Call re: Initech Solutions - ERP Upgrade",
+    "outcome": "Awaiting response"
+  },
+  {
+    "id": "ACT-0072",
+    "opportunity_id": "OPP-018",
+    "type": "Email",
+    "date": "2026-04-27",
+    "subject": "Email re: Initech Solutions - ERP Upgrade",
+    "outcome": "Discussed competitor comparison"
+  },
+  {
+    "id": "ACT-0073",
+    "opportunity_id": "OPP-018",
+    "type": "Email",
+    "date": "2026-04-25",
+    "subject": "Email re: Initech Solutions - ERP Upgrade",
+    "outcome": "Awaiting response"
+  },
+  {
+    "id": "ACT-0074",
+    "opportunity_id": "OPP-018",
+    "type": "Meeting",
+    "date": "2026-05-05",
+    "subject": "Meeting re: Initech Solutions - ERP Upgrade",
+    "outcome": "Need to bring in technical team"
+  },
+  {
+    "id": "ACT-0075",
+    "opportunity_id": "OPP-018",
+    "type": "Meeting",
+    "date": "2026-05-02",
+    "subject": "Meeting re: Initech Solutions - ERP Upgrade",
+    "outcome": "Demo went well"
+  }
+]

@@ -1,0 +1,908 @@
+/* ============================================================
+   Sales Intelligence Dashboard — styles
+   Built to Advantive brand standards (see AGENTS.md):
+     Dark Navy   #011E41   primary headings, header bar
+     Orange      #FF5F00   key accents, headline numbers
+     Sky Blue    #80CAFF   secondary accents
+     Light Blue  #ABDCFF   subtle highlights
+     Dark Gray   #333333   body text
+     Mid Gray    #999999   captions, footnotes
+     Light Gray  #E7E6E6   subtle backgrounds and separators
+     Panel Gray-Blue #F2F6FB   cards, callouts
+   Fonts: Franklin Gothic Medium / Book / Demi, with Arial fallback.
+   ============================================================ */
+
+:root {
+  --color-navy: #3B2845;
+  --color-orange: #F58220;
+  --color-sky: #C8E6ED;
+  --color-light-blue: #C8E6ED;
+  --color-text: #353A45;
+  --color-muted: #999999;
+  --color-rule: #E7E6E6;
+  --color-panel: #F2EDE4;
+  --color-white: #FFFFFF;
+
+  --font-heading: 'Franklin Gothic Medium', Arial, sans-serif;
+  --font-body: 'Franklin Gothic Book', Arial, sans-serif;
+  --font-number: 'Franklin Gothic Demi', Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-text);
+  background: #353A45;
+}
+
+/* ---------- Header ---------- */
+.app-header {
+  background: var(--color-navy);
+  color: var(--color-white);
+  padding: 16px 0;
+}
+.app-header-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.brand-title {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 600;
+}
+.brand-subtitle {
+  display: block;
+  font-size: 12px;
+  color: var(--color-light-blue);
+  margin-top: 2px;
+}
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.last-refreshed {
+  font-size: 12px;
+  color: var(--color-light-blue);
+}
+.btn {
+  border: none;
+  padding: 8px 16px;
+  font-family: var(--font-heading);
+  font-size: 13px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: opacity 0.15s ease;
+}
+.btn:hover { opacity: 0.85; }
+.btn-primary {
+  background: var(--color-orange);
+  color: var(--color-white);
+}
+.btn-secondary {
+  background: transparent;
+  color: var(--color-white);
+  border: 1px solid var(--color-light-blue);
+  text-decoration: none;
+  display: inline-block;
+  line-height: 1;
+}
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.08);
+  opacity: 1;
+}
+
+/* ---------- Layout ---------- */
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ---------- Scope filter bar ---------- */
+.scope-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: var(--color-navy);
+  color: var(--color-white);
+  padding: 12px 16px;
+  border-radius: 4px;
+  border-left: 4px solid var(--color-orange);
+}
+.scope-bar label {
+  font-family: var(--font-heading);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--color-light-blue);
+}
+.scope-bar select {
+  font-family: var(--font-body);
+  font-size: 13px;
+  padding: 6px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--color-light-blue);
+  background: var(--color-white);
+  color: var(--color-navy);
+  cursor: pointer;
+  min-width: 240px;
+  max-width: 100%;
+}
+.scope-bar select:focus {
+  outline: none;
+  border-color: var(--color-orange);
+}
+.scope-bar select optgroup {
+  color: var(--color-navy);
+  font-family: var(--font-heading);
+}
+.scope-bar select option {
+  color: var(--color-navy);
+}
+.scope-summary {
+  font-size: 12px;
+  color: var(--color-light-blue);
+  font-style: italic;
+}
+
+/* ---------- KPI tiles ---------- */
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+.kpi-tile {
+  background: #3B2845;
+  border-left: 4px solid var(--color-orange);
+  padding: 16px 18px;
+  border-radius: 4px;
+}
+.kpi-label {
+  font-size: 12px;
+  color: #C8E6ED;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  font-family: var(--font-heading);
+}
+.kpi-value {
+  font-family: var(--font-number);
+  font-size: 32px;
+  color: #FFFFFF;
+  margin-top: 4px;
+  line-height: 1.1;
+}
+.kpi-caption {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.7);
+  margin-top: 4px;
+}
+
+/* ---------- Cards ---------- */
+.card {
+  background: #F2EDE4;
+  border: 1px solid var(--color-rule);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.card-header {
+  border-bottom: 1px solid var(--color-rule);
+  padding: 14px 18px;
+  background: var(--color-panel);
+}
+.card-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 18px;
+  color: var(--color-navy);
+}
+.card-subtitle {
+  display: block;
+  font-size: 13.5px;
+  color: #1A1A1A;
+  margin-top: 2px;
+}
+.card-body {
+  padding: 20px 18px;
+}
+.card-footnote {
+  font-size: 12.5px;
+  color: #333333;
+  margin: 14px 0 0;
+  font-style: italic;
+}
+
+/* ---------- Win/Loss two-col layout ---------- */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+@media (max-width: 800px) {
+  .two-col { grid-template-columns: 1fr; }
+}
+.winloss-chart {
+  position: relative;          /* Chart.js fills this box */
+  align-self: start;           /* honor the fixed height so the doughnut doesn't shrink-loop */
+  width: 100%;
+  min-height: 200px;
+}
+/* The doughnut canvas fills the fixed-height .winloss-chart box. */
+.winloss-chart canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+.winloss-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1px solid var(--color-rule);
+  padding-bottom: 8px;
+  font-size: 14px;
+}
+.stat-row span { color: #000000; }
+.stat-row strong {
+  font-family: var(--font-number);
+  font-size: 16px;
+  color: var(--color-navy);
+}
+.stat-highlight {
+  background: var(--color-panel);
+  padding: 10px 12px;
+  border-left: 3px solid var(--color-orange);
+  border-radius: 3px;
+  border-bottom: none;
+}
+.stat-highlight strong {
+  font-size: 22px;
+  color: var(--color-orange);
+}
+.stat-footnote {
+  font-size: 12px;
+  color: #353A45;
+  margin: 8px 0 0;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+/* ---------- Sales Cycle blocks ---------- */
+.cycle-block {
+  background: var(--color-panel);
+  padding: 16px 18px;
+  border-radius: 4px;
+  border-top: 3px solid var(--color-sky);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.cycle-block-title {
+  font-family: var(--font-heading);
+  font-size: 14px;
+  color: var(--color-navy);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid var(--color-rule);
+  padding-bottom: 8px;
+  margin-bottom: 4px;
+}
+
+/* ---------- Guardrail tiles ---------- */
+.guardrail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+}
+.guardrail-tile {
+  background: #3B2845;
+  color: #C8E6ED;
+  padding: 14px;
+  border-radius: 4px;
+  border-top: 3px solid var(--color-sky);
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.guardrail-tile:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(1, 30, 65, 0.12);
+}
+.guardrail-tile.active {
+  border-top-color: var(--color-orange);
+  background: #4A3358;
+  box-shadow: inset 0 0 0 1px var(--color-orange);
+}
+.guardrail-tier-header {
+  font-family: var(--font-heading);
+  font-size: 13px;
+  color: var(--color-navy);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0 0 10px 0;
+  font-weight: 600;
+}
+
+/* ---------- Renewal bucket tiles ---------- */
+.bucket-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+}
+.bucket-tile {
+  background: #3B2845;
+  color: #C8E6ED;
+  padding: 14px;
+  border-radius: 4px;
+  border-top: 3px solid var(--color-sky);
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.bucket-tile:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(1, 30, 65, 0.12);
+}
+.bucket-tile.active {
+  border-top-color: var(--color-orange);
+  background: #4A3358;
+  box-shadow: inset 0 0 0 1px var(--color-orange);
+}
+/* Near-term renewal buckets that need urgent attention — red marker.
+   T-45 is the hand-off-to-CS deadline; Past Due and T-30 are also urgent. */
+.bucket-tile[data-drill="renewal_past_due"],
+.bucket-tile[data-drill="renewal_t30"],
+.bucket-tile[data-drill="renewal_t45"] {
+  border: 2px solid #C0392B;
+  box-shadow: inset 0 0 0 1px #C0392B;
+}
+.bucket-label {
+  font-size: 14px;
+  color: var(--color-muted);
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.bucket-value {
+  font-family: var(--font-number);
+  font-size: 26px;
+  color: var(--color-navy);
+  margin-top: 4px;
+}
+.bucket-caption {
+  font-size: 14px;
+  color: var(--color-muted);
+  margin-top: 2px;
+}
+
+/* Light, readable text on the plum bucket tiles */
+.bucket-tile .bucket-label { color: #C8E6ED; }
+.bucket-tile .bucket-value { color: #FFFFFF; }
+.bucket-tile .bucket-caption { color: rgba(255, 255, 255, 0.7); }
+
+/* ---------- Drill-through panel ---------- */
+.drill-panel {
+  margin-top: 16px;
+  padding: 14px 16px;
+  background: var(--color-panel);
+  border-left: 3px solid var(--color-orange);
+  border-radius: 4px;
+}
+.drill-panel.hidden {
+  display: none;
+}
+.drill-panel-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.drill-panel-title {
+  font-family: var(--font-heading);
+  font-size: 14px;
+  color: var(--color-navy);
+  font-weight: 600;
+  flex: 1 1 auto;
+}
+.drill-search {
+  flex: 0 0 auto;
+  width: 230px;
+  max-width: 45%;
+  padding: 5px 9px;
+  font-size: 13px;
+  font-family: var(--font-body);
+  border: 1px solid var(--color-rule);
+  border-radius: 4px;
+}
+.drill-panel-footer {
+  margin-top: 10px;
+  text-align: right;
+}
+.drill-shown-count {
+  font-weight: 400;
+  color: var(--color-muted);
+}
+.cal-search {
+  display: block;
+  width: 340px;
+  max-width: 100%;
+  margin-bottom: 12px;
+  padding: 6px 10px;
+  font-size: 13px;
+  font-family: var(--font-body);
+  border: 1px solid var(--color-rule);
+  border-radius: 4px;
+}
+.chart-search {
+  display: block;
+  width: 340px;
+  max-width: 100%;
+  margin: 0 0 12px;
+  padding: 6px 10px;
+  font-size: 13px;
+  font-family: var(--font-body);
+  border: 1px solid var(--color-rule);
+  border-radius: 4px;
+}
+.drill-panel-close {
+  background: transparent;
+  border: 1px solid var(--color-orange);
+  color: var(--color-orange);
+  padding: 4px 10px;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+}
+.drill-panel-close:hover {
+  background: var(--color-orange);
+  border-color: var(--color-orange);
+  color: var(--color-white);
+}
+.drill-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+}
+.drill-table th {
+  text-align: left;
+  padding: 6px 10px;
+  border-bottom: 2px solid var(--color-navy);
+  color: var(--color-navy);
+  font-family: var(--font-heading);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+.drill-table td {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--color-rule);
+  color: var(--color-text);
+}
+.drill-table tr:last-child td {
+  border-bottom: none;
+}
+.drill-table a {
+  color: var(--color-navy);
+  font-weight: 600;
+  text-decoration: underline;
+}
+.drill-table a:hover {
+  text-decoration: underline;
+}
+
+/* Sortable column headers (drill-through deal lists) */
+.drill-table th.sortable {
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+.drill-table th.sortable:hover {
+  color: var(--color-orange);
+}
+.drill-table .sort-ind {
+  font-size: 12.5px;
+  margin-left: 5px;
+  color: var(--color-orange);
+  font-weight: 700;
+  opacity: 1;
+}
+/* Neutral (inactive) sort arrow — orange but dimmer so users still see columns are sortable */
+.drill-table .sort-ind.sort-none { opacity: 0.6; }
+.drill-table th.sortable:hover .sort-ind.sort-none { opacity: 1; }
+/* Roomier rows for the drill-through lists only (deal-risk table stays tight) */
+.drill-table--spaced th,
+.drill-table--spaced td {
+  padding-top: 11px;
+  padding-bottom: 11px;
+}
+
+/* ALL drill / pop-up lists: Opportunity / Account / Owner color-coded in
+   Advantive colors (navy / light blue / dark orange), bold + clickable.
+   Specificity (.drill-table a.dr-*) overrides the base .drill-table a. */
+.drill-table a.dr-deal,
+.drill-table a.dr-account,
+.drill-table a.dr-owner {
+  font-weight: 700;
+  text-decoration: underline;
+}
+.drill-table a.dr-deal { color: var(--color-navy); }   /* plum deep — Opportunity */
+/* Account = readable frost/cyan. Pure Frost #C8E6ED is too pale on the
+   parchment (#F2EDE4) tables, so use a deeper cyan that still reads as
+   "frost" but has adequate contrast on the light background. */
+.drill-table a.dr-account { color: #2F6F82; }           /* readable frost — Account */
+.drill-table a.dr-owner { color: #F58220; font-weight: 700; }  /* orange — Owner, bold for legibility */
+
+/* Owner rendered as plain text (no link / no class) still reads orange + bold. */
+.drill-table td.dr-owner-text { color: #F58220; font-weight: 700; }
+/* Account rendered as plain text (no link) still reads readable frost. */
+.drill-table td.dr-account-text { color: #2F6F82; font-weight: 700; }
+
+/* STAGE and AMOUNT columns bold in every drill / popup table that has them.
+   The shared drill table (Closed Won / Closing <Month>) puts Stage in col 4
+   and Amount in col 5; bold both. Scoped via .dr-stage / .dr-amount classes
+   added in dashboard.js so other tables (e.g. Tasks) are unaffected. */
+.drill-table td.dr-stage,
+.drill-table td.dr-amount,
+.drill-table td.dr-closedate { font-weight: 700; }
+
+/* Activity STAGE CHANGES table: FROM / TO / WHEN bold (FROM & TO also
+   read as readable frost). TASKS table: SUBJECT bold (also readable frost). */
+.drill-table td.dr-from,
+.drill-table td.dr-to { color: #2F6F82; font-weight: 700; }
+.drill-table td.dr-when { font-weight: 700; }
+.drill-table td.dr-subject { color: #2F6F82; font-weight: 700; }
+/* Activity popup: TASKS TYPE, EVENTS START, FIELD CHANGES FIELD columns bold. */
+.drill-table td.dr-type,
+.drill-table td.dr-start,
+.drill-table td.dr-field { font-weight: 700; }
+.drill-empty {
+  color: var(--color-muted);
+  font-style: italic;
+  padding: 8px 0;
+}
+
+/* ---------- Clickable KPI tiles ---------- */
+.kpi-tile.kpi-clickable {
+  background: #3B2845;
+  color: #C8E6ED;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+/* Light, readable text on plum clickable KPI tiles */
+.kpi-tile.kpi-clickable .kpi-label { color: #C8E6ED; }
+.kpi-tile.kpi-clickable .kpi-value { color: #FFFFFF; }
+.kpi-tile.kpi-clickable .kpi-caption { color: rgba(255, 255, 255, 0.7); }
+.kpi-tile.kpi-clickable:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(1, 30, 65, 0.12);
+}
+.kpi-tile.kpi-clickable.active {
+  background: #4A3358;
+  border-left: 4px solid var(--color-orange);
+}
+
+/* ---------- Clickable Win/Loss stat rows ---------- */
+.stat-row.stat-clickable {
+  cursor: pointer;
+  padding: 4px 6px;
+  margin: -4px -6px;
+  border-radius: 3px;
+  transition: background 0.1s ease;
+}
+.stat-row.stat-clickable:hover {
+  background: var(--color-panel);
+}
+.stat-row.stat-clickable.active {
+  background: #FFF6F0;
+}
+.stat-row.stat-clickable strong::after {
+  content: ' ›';
+  color: var(--color-orange);
+  font-weight: 400;
+}
+.guardrail-label {
+  font-size: 14px;
+  color: var(--color-muted);
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.guardrail-value {
+  font-family: var(--font-number);
+  font-size: 26px;
+  color: var(--color-navy);
+  margin-top: 4px;
+}
+.guardrail-caption {
+  font-size: 14px;
+  color: var(--color-muted);
+  margin-top: 2px;
+}
+
+/* Light, readable text on the plum guardrail tiles */
+.guardrail-tile .guardrail-label { color: #C8E6ED; }
+.guardrail-tile .guardrail-value { color: #FFFFFF; }
+.guardrail-tile .guardrail-caption { color: rgba(255, 255, 255, 0.7); }
+
+/* ---------- Deal Risk ---------- */
+.deal-risk-summary {
+  font-family: var(--font-heading);
+  font-size: 14.5px;
+  color: var(--color-navy);
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  background: var(--color-panel);
+  border-left: 3px solid var(--color-orange);
+  border-radius: 3px;
+}
+.risk-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.risk-badge {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 12.5px;
+  line-height: 1.45;
+  padding: 3px 10px;
+  border-radius: 11px;
+  background: #FDE3CC;
+  /* Keep the orange outline identity, but make the label clearly legible:
+     deeper readable orange + bold weight on the pale parchment fill. */
+  color: #D9701A;
+  font-weight: 700;
+  border: 1px solid #F58220;
+  white-space: nowrap;
+  letter-spacing: 0.2px;
+}
+
+/* Bold Amount (4th col) + Close Date (5th col) in the Deal Risk table.
+   Scoped to #deal-risk-body so other drill tables are unaffected. */
+#deal-risk-body table td:nth-child(4),
+#deal-risk-body table td:nth-child(5) {
+  font-weight: 700;
+}
+
+/* ---------- Plum KPI-tile styling for stat rows ---------- */
+/* Turns each row in the Sales Cycle and Win/Loss panels into a deep-plum
+   tile (matching the KPI tiles): frost label, white value, orange accent
+   on highlight/win-rate rows. Appended last so it overrides earlier rules. */
+.stat-row {
+  background: #3B2845;
+  border-bottom: none;
+  border-radius: 6px;
+  padding: 12px 16px;
+  margin-bottom: 8px;
+  align-items: center;
+}
+.stat-row:last-child { margin-bottom: 0; }
+.stat-row span { color: #C8E6ED; }
+.stat-row strong { color: #FFFFFF; }
+.stat-highlight {
+  background: #3B2845;
+  border-left: 4px solid var(--color-orange);
+  border-radius: 6px;
+  padding: 12px 16px;
+  border-bottom: none;
+}
+.stat-highlight strong { color: var(--color-orange); }
+.stat-row.stat-clickable {
+  padding: 12px 16px;
+  margin: 0 0 8px 0;
+  border-radius: 6px;
+}
+.stat-row.stat-clickable:hover { background: #5A3F6B; }
+.stat-row.stat-clickable.active { background: #5A3F6B; }
+
+/* ---------- Footer ---------- */
+/* Footer sits directly on the navy page background, so its rule and
+   text are lightened for contrast (muted gray on navy is too dim). */
+.app-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1280px;
+  margin: 24px auto 0;
+  font-size: 11px;
+  color: var(--color-light-blue);
+}
+
+/* ---------- Loading / error states ---------- */
+.loading { opacity: 0.55; }
+
+/* ---------- Activity Calendar ---------- */
+.calendar-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.calendar-month-label {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  color: var(--color-navy);
+  flex: 1;
+  text-align: center;
+  min-width: 160px;
+}
+.calendar-nav-btn {
+  /* Nav buttons sit on a white card body, so re-color away from the
+     header's white-on-navy treatment used by .btn-secondary. */
+  background: var(--color-white);
+  color: var(--color-navy);
+  border: 1px solid var(--color-rule);
+  padding: 6px 12px;
+  font-family: var(--font-heading);
+  font-size: 14px;
+  line-height: 1;
+}
+.calendar-nav-btn:hover {
+  background: var(--color-panel);
+  border-color: var(--color-navy);
+  opacity: 1;
+}
+.calendar-filter {
+  font-family: var(--font-body);
+  font-size: 13px;
+  padding: 6px 10px;
+  border: 1px solid var(--color-rule);
+  border-radius: 4px;
+  background: var(--color-white);
+  color: var(--color-text);
+  cursor: pointer;
+}
+.calendar-filter:focus {
+  outline: none;
+  border-color: var(--color-navy);
+}
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+.calendar-loading {
+  grid-column: 1 / -1;
+  color: var(--color-muted);
+  font-style: italic;
+  padding: 16px;
+  text-align: center;
+}
+.calendar-day-header {
+  font-family: var(--font-heading);
+  font-size: 11px;
+  color: var(--color-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  text-align: center;
+  padding: 4px 0;
+}
+.calendar-day {
+  min-height: 88px;
+  padding: 6px 8px;
+  border: 1px solid var(--color-rule);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.1s ease, border-color 0.1s ease;
+  background: var(--color-white);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.calendar-day:hover {
+  background: var(--color-panel);
+}
+.calendar-day.today {
+  border-left: 3px solid var(--color-orange);
+}
+.calendar-day.active {
+  background: #FFF6F0;
+  border-color: var(--color-orange);
+}
+.calendar-day.empty {
+  border: none;
+  background: transparent;
+  cursor: default;
+  min-height: 0;
+}
+.calendar-day.empty:hover {
+  background: transparent;
+}
+.calendar-day.no-activity {
+  opacity: 0.7;
+}
+.calendar-day-number {
+  font-family: var(--font-number);
+  font-size: 16px;
+  color: var(--color-navy);
+  text-align: right;
+}
+.calendar-day-badges {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.calendar-badge {
+  font-family: var(--font-heading);
+  font-size: 12px;
+  padding: 1px 6px;
+  border-radius: 8px;
+  color: var(--color-navy);
+  background: var(--color-light-blue);
+  letter-spacing: 0.2px;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.calendar-badge.badge-stage {
+  background: var(--color-orange);
+  color: var(--color-white);
+}
+.calendar-badge.badge-tasks {
+  background: var(--color-sky);
+  color: var(--color-navy);
+}
+.calendar-badge.badge-events {
+  background: var(--color-light-blue);
+  color: var(--color-navy);
+}
+.calendar-badge.badge-field {
+  background: var(--color-rule);
+  color: var(--color-text);
+}
+.calendar-empty-hint {
+  font-size: 10px;
+  color: var(--color-muted);
+  font-style: italic;
+}
+.activity-section-header {
+  font-family: var(--font-heading);
+  font-size: 13px;
+  color: var(--color-navy);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  margin: 18px 0 8px 0;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--color-rule);
+}
+.activity-section-header:first-child {
+  margin-top: 4px;
+}
+.activity-section-count {
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--color-muted);
+  text-transform: none;
+  letter-spacing: 0;
+  margin-left: 6px;
+}
+.activity-empty {
+  color: var(--color-muted);
+  font-style: italic;
+  padding: 6px 2px 14px;
+  font-size: 12px;
+}

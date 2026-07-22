@@ -1,0 +1,166 @@
+[
+  {
+    "id": "OPP-007",
+    "name": "Aperture Science - Distribution Platform",
+    "account": "Aperture Science",
+    "stage": "Proposal",
+    "owner": "Sarah Chen",
+    "amount": 100000,
+    "score": 30,
+    "label": "Critical",
+    "risk_factors": [
+      "Activity is stale (35 days since last touch)",
+      "No next step recorded",
+      "Close date slipped past (5 days ago)",
+      "Late-stage deal vs Epicor with slowing engagement"
+    ]
+  },
+  {
+    "id": "OPP-011",
+    "name": "Acme Manufacturing - Cloud Migration",
+    "account": "Acme Manufacturing",
+    "stage": "Proposal",
+    "owner": "Jamie Patel",
+    "amount": 100000,
+    "score": 35,
+    "label": "Critical",
+    "risk_factors": [
+      "Stalled \u2014 no activity in 90 days",
+      "No next step recorded",
+      "Late-stage deal vs Epicor with slowing engagement"
+    ]
+  },
+  {
+    "id": "OPP-010",
+    "name": "Tyrell Corp - Cloud Migration",
+    "account": "Tyrell Corp",
+    "stage": "Qualification",
+    "owner": "Sarah Chen",
+    "amount": 250000,
+    "score": 45,
+    "label": "At Risk",
+    "risk_factors": [
+      "Stalled \u2014 no activity in 75 days",
+      "No next step recorded"
+    ]
+  },
+  {
+    "id": "OPP-008",
+    "name": "Tyrell Corp - New Implementation",
+    "account": "Tyrell Corp",
+    "stage": "Negotiation",
+    "owner": "Alex Kim",
+    "amount": 100000,
+    "score": 65,
+    "label": "Watch",
+    "risk_factors": [
+      "Engagement slowing (28 days since last touch)",
+      "No next step recorded",
+      "Late-stage deal vs Acumatica with slowing engagement"
+    ]
+  },
+  {
+    "id": "OPP-009",
+    "name": "Wayne Enterprises - Cloud Migration",
+    "account": "Wayne Enterprises",
+    "stage": "Needs Analysis",
+    "owner": "Sarah Chen",
+    "amount": 500000,
+    "score": 65,
+    "label": "Watch",
+    "risk_factors": [
+      "Activity is stale (45 days since last touch)",
+      "No next step recorded"
+    ]
+  },
+  {
+    "id": "OPP-018",
+    "name": "Initech Solutions - ERP Upgrade",
+    "account": "Initech Solutions",
+    "stage": "Prospecting",
+    "owner": "Alex Kim",
+    "amount": 100000,
+    "score": 85,
+    "label": "Healthy",
+    "risk_factors": [
+      "No next step recorded"
+    ]
+  },
+  {
+    "id": "OPP-001",
+    "name": "Wonka Corp - License Renewal",
+    "account": "Wonka Corp",
+    "stage": "Negotiation",
+    "owner": "Mike Rodriguez",
+    "amount": 50000,
+    "score": 100,
+    "label": "Healthy",
+    "risk_factors": []
+  },
+  {
+    "id": "OPP-002",
+    "name": "Globex Industries - Cloud Migration",
+    "account": "Globex Industries",
+    "stage": "Proposal",
+    "owner": "Sarah Chen",
+    "amount": 250000,
+    "score": 100,
+    "label": "Healthy",
+    "risk_factors": []
+  },
+  {
+    "id": "OPP-003",
+    "name": "Globex Industries - New Implementation",
+    "account": "Globex Industries",
+    "stage": "Negotiation",
+    "owner": "Sarah Chen",
+    "amount": 25000,
+    "score": 100,
+    "label": "Healthy",
+    "risk_factors": []
+  },
+  {
+    "id": "OPP-004",
+    "name": "Wonka Corp - New Implementation",
+    "account": "Wonka Corp",
+    "stage": "Proposal",
+    "owner": "Alex Kim",
+    "amount": 50000,
+    "score": 100,
+    "label": "Healthy",
+    "risk_factors": []
+  },
+  {
+    "id": "OPP-005",
+    "name": "Wonka Corp - Cloud Migration",
+    "account": "Wonka Corp",
+    "stage": "Needs Analysis",
+    "owner": "Taylor Brown",
+    "amount": 50000,
+    "score": 100,
+    "label": "Healthy",
+    "risk_factors": []
+  },
+  {
+    "id": "OPP-006",
+    "name": "Cyberdyne Systems - Distribution Platform",
+    "account": "Cyberdyne Systems",
+    "stage": "Qualification",
+    "owner": "Alex Kim",
+    "amount": 100000,
+    "score": 100,
+    "label": "Healthy",
+    "risk_factors": []
+  },
+  {
+    "id": "OPP-017",
+    "name": "Wayne Enterprises - Module Expansion",
+    "account": "Wayne Enterprises",
+    "stage": "Prospecting",
+    "owner": "Sarah Chen",
+    "amount": 50000,
+    "score": 100,
+    "label": "Healthy",
+    "risk_factors": []
+  }
+]

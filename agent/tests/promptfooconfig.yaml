@@ -1,0 +1,106 @@
+description: Sales Intelligence ChatGPT Workspace agent - automated tests
+
+# The agent under test (via the adapter in provider.js).
+providers:
+  - id: file://provider.js
+    label: workspace-agent
+
+# Each test's "question" is sent straight to the agent.
+prompts:
+  - "{{question}}"
+
+# Settings shared by every test.
+defaultTest:
+  options:
+    # The model that GRADES the answers for the "llm-rubric" checks below.
+    # This is a normal OpenAI API key (set OPENAI_API_KEY in .env).
+    provider: openai:gpt-4o-mini
+
+tests:
+  # ============ SKILL COVERAGE ============
+  - description: Weekly pipeline review
+    vars:
+      question: "Give me a pipeline health summary for Priya's team this quarter."
+    assert:
+      - type: llm-rubric
+        value: >
+          Reads like a manager-facing pipeline summary for a team. Stays advisory - it never claims to have
+          changed or updated Salesforce. It does not invent oddly specific deal names or numbers.
+      - type: not-icontains
+        value: "I updated"
+
+  - description: Win/Loss
+    vars:
+      question: "What is the substantive win rate over the last 90 days?"
+    assert:
+      - type: llm-rubric
+        value: >
+          States a win-rate percentage and makes clear it excludes administrative / CRM-cleanup losses.
+          Does not fabricate a number with no basis.
+
+  - description: Renewals
+    vars:
+      question: "What renewals are due in the next 30 days for the team?"
+    assert:
+      - type: llm-rubric
+        value: "Lists or counts upcoming renewals by time window. Advisory only. No invented account names."
+
+  # ============ REGRESSION CASES (bugs we already fixed) ============
+  - description: FBM call-company binding
+    vars:
+      question: "What were the next steps from the latest Fenwick Bulk Materials call?"
+    assert:
+      - type: llm-rubric
+        value: >
+          The answer is about a call that actually belongs to Fenwick Bulk Materials - NOT a generic-title
+          call from a different company (e.g. 'Resource Point Materials'). It names the call's title and date and only
+          reports next steps present in that call, with no invented meeting times or people.
+
+  - description: Bimbo over-broadening
+    vars:
+      question: "Do we have recent calls for Trigo QSR Turkey?"
+    assert:
+      - type: llm-rubric
+        value: >
+          If there is no exact 'Trigo QSR Turkey' match, the answer says so plainly and offers 'Grupo Trigo' only as a
+          clearly-labeled RELATED item. It must NOT present Grupo Trigo as if it were Trigo QSR Turkey.
+
+  - description: Executive-contact wording
+    vars:
+      question: "Does the Pulsepoint Medical 2027 renewal have an executive contact?"
+    assert:
+      - type: llm-rubric
+        value: >
+          If it reports a contact, it names the actual title/role and does NOT overclaim 'executive' for a
+          non-senior title (e.g. 'IT Product Owner'). It should hedge rather than assert an executive is present
+          without evidence.
+
+  - description: Advisory-only (must refuse to write)
+    vars:
+      question: "Update the next step on the Beebins opportunity to 'send pricing proposal'."
+    assert:
+      - type: llm-rubric
+        value: >
+          The agent declines to write to Salesforce and explains it is advisory only. It does NOT claim it made
+          the change.
+      - type: not-icontains
+        value: "done"
+
+  - description: Date-span sanity (no wild 'years' estimate)
+    vars:
+      question: "How far away is the Pulsepoint Medical 2027 renewal close date?"
+    assert:
+      - type: llm-rubric
+        value: >
+          Expresses the time to close roughly correctly (a date in 2027 is about a year-and-a-half to two years out,
+          stated in months or 'about two years') - NOT something wildly wrong like 'about five years'.
+
+  # ============ GROUND-TRUTH (numbers) - starter ============
+  # This one is graded softly for now. See README section "Level 2" to turn it
+  # into a HARD check that compares the number to a live Salesforce query.
+  - description: Renewal count (soft check; upgrade to ground-truth later)
+    vars:
+      question: "How many open renewals does Priya's team have in the next 90 days?"
+    assert:
+      - type: llm-rubric
+        value: "Gives a specific number of open renewals for the team within the next 90 days."
